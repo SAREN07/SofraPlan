@@ -1,0 +1,21 @@
+
+@import "tailwindcss";
+
+@theme {
+  /* Temporary neutral palette */
+  --color-primary: #374151;
+  --color-secondary: #6b7280;
+  --color-surface: #ffffff;
+  --color-text-main: #111827;
+  --color-accent: #9ca3af;
+
+  /* Temporary typography */
+  --font-sans: system-ui, sans-serif;
+  --font-display: system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply m-0 bg-surface font-sans text-text-main antialiased;
+  }
+}
