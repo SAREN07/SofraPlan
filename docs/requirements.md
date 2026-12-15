@@ -49,7 +49,7 @@ As a user, I can request a dinner plan that respects my dietary preference and b
 
 - AC-04.1: A successful plan contains exactly the requested number of dinners, each serving the specified household size.
 - AC-04.2: Each selected recipe satisfies the chosen dietary rules (D02); unknown classification cannot qualify for a restrictive preference.
-- AC-04.3: Under D04, the pantry-adjusted estimated grocery total is no greater than the budget; equality qualifies. Display estimated cost, budget and remaining amount consistently.
+- AC-04.3: Under D04, a newly generated plan's pantry-adjusted estimated grocery total is no greater than the budget; equality qualifies. Existing plans affected by pantry edits and subsequent swaps follow D04–D05. Display estimated cost, budget and remaining amount consistently.
 - AC-04.4: Identical preferences, pantry, catalogue, price data and planner version produce identical selected recipes and ordering. No random or AI-based generation is required.
 - AC-04.5: Under D04, recipes are not repeated within a plan; if no eligible plan is found, return a distinct no-plan outcome without silently relaxing constraints. Distinguish proven infeasibility from a search that merely found no solution.
 - AC-04.6: A failed generation does not present an incomplete plan as successful or overwrite an existing valid plan (D06). Exact selection and tie-breaking rules belong to SP-09.
@@ -83,8 +83,8 @@ As a user, I can replace a planned dinner without losing the remaining plan or i
 
 - AC-07.1: A user can select a planned dinner and request an alternative recipe.
 - AC-07.2: Under D05, an alternative must differ from the original, satisfy dietary rules and not duplicate another planned recipe under D04.
-- AC-07.3: Recalculate the complete candidate plan using household size, current pantry and prices before accepting the swap. Under D05, the new grocery total must be within budget, including equality.
-- AC-07.4: After an accepted replacement, only the selected meal changes; dinner count and household size are preserved. Grocery quantities, estimated total and budget indicator are updated consistently.
+- AC-07.3: Recalculate the complete current and candidate plans using the same household size, current pantry and price snapshot, and D03 rounding. Under D05, if the current total is within budget (including equality), the candidate total must be within budget. If the current total is over budget, accept only a strictly lower candidate total, even if it remains over budget. All other eligibility rules still apply.
+- AC-07.4: After an accepted replacement, only the selected meal changes; dinner count and household size are preserved. Grocery quantities, estimated total and budget indicator are updated consistently. Keep the over-budget warning visible while the new total exceeds budget; clear it when the total is at or below budget.
 - AC-07.5: If no eligible alternative exists, or the candidate fails validation or retrieval, explain the failure and preserve the prior plan. Do not apply partial changes.
 
 ### FR-08 — Validation and no-feasible-plan feedback
@@ -105,7 +105,7 @@ As a user, I receive understandable feedback when input or planning cannot succe
 | D02 | No preference, Vegetarian (no meat/fish or animal-derived meat stock; eggs/dairy allowed), Vegan (no animal-derived ingredients including eggs, dairy, honey). Ingredient classifications determine eligibility; unknowns excluded for restrictive filters. | Confirm categories and classification; not allergy-safe or medical certification. |
 | D03 | Canonical units g, mL, and count; positive recipe quantities, nonnegative pantry quantities; fractional quantities allowed including count for recipe usage; no mass-to-volume conversions without agreed data. Price per canonical unit, proportional purchase estimates, no retail package rounding; decimal arithmetic and half-up rounding per purchase line to two TRY decimals. One stock record per ingredient. | Confirm user-visible behavior now; exact quantity precision, conversion and price storage in SP-06/SP-07. |
 | D04 | Budget applies to estimated pantry-adjusted grocery purchases; no repeated recipes; successful plan must fit budget. Pantry edits may put an existing plan over budget and must visibly flag it, not delete meals. | Confirm budget and repetition policy; algorithm/search limits and tie-breaking in SP-09. |
-| D05 | Eligible swap keeps other meals unchanged and resulting total within budget; reject ineligible swaps atomically. | Confirm strict budget rule including when an existing plan is over budget. |
+| D05 | Eligible swap keeps other meals unchanged. For a current total at or below budget, require candidate total at or below budget. For a current total above budget, require a strictly lower candidate total, even if still above budget. Compare full totals using the same pantry and price snapshot; retain the over-budget warning until within budget. Reject ineligible swaps atomically. | Revised after Samaher's 14 December review; Nouredeen agrees with the revised rule, pending Samaher's confirmation and formal scope approval. |
 | D06 | Planning does not consume stock; failed operations preserve existing valid state; pantry changes update estimates without changing selected meals. | Confirm behavior; demo-user versus session persistence, refresh and reset in SP-03. |
 | D07 | Seven screens: Home, catalogue, recipe details, Plan Builder, Weekly Plan, Pantry, Grocery List; five main navigation destinations. | Confirm with Samaher; routes and transitions in SP-04/SP-05. |
 | D08 | Desktop 1440 px and mobile 390 px representative manual test viewports; responsive web remains in scope. | Confirm test widths; exact UI details in SP-05. |
@@ -134,6 +134,22 @@ Use test recipes independently classified as containing meat, dairy/eggs, and on
 
 Given a fixed plan requiring 300 g rice at TRY 0.10/g, test empty pantry (TRY 30.00), 120 g stock (TRY 18.00), 300 g and 400 g stock (TRY 0.00). With 1 g of an ingredient priced at TRY 0.005/g, half-up line rounding yields TRY 0.01; two such distinct lines sum to TRY 0.02. Check no negative purchases, no automatic stock consumption and consistent totals. Test missing plan separately from full coverage.
 
+### AT-06 — Over-budget recovery through eligible swaps
+
+Synthetic fixture: all recipes serve two and use rice priced at TRY 1.00/g. A uses 800 g, B 1000 g, C 800 g, D 1000 g, E 1100 g, F 700 g, G 600 g. Distinct recipe IDs; all meet the chosen dietary preference unless explicitly overridden. Budget TRY 1,500; two dinners; household two. Begin with A+B and 300 g rice in pantry (total TRY 1,500). Remove the pantry stock; verify total TRY 1,800, unchanged meals and visible over-budget warning.
+
+Evaluate each independent candidate from A+B with empty pantry:
+- Replace B with C: TRY 1,600, accepted (strict reduction); warning remains and A is unchanged.
+- Replace B with D: TRY 1,800, rejected (equal over-budget total).
+- Replace B with E: TRY 1,900, rejected (increased total).
+- Replace B with F: TRY 1,500, accepted; warning clears.
+- Replace B with G: TRY 1,400, accepted; warning clears.
+- Repeat the cost-reducing C candidate with an incompatible dietary classification: reject despite savings. Replacing B with A or B is also rejected (duplicate or unchanged recipe).
+- After accepting C from the original over-budget plan, replace C with F: TRY 1,500, accepted; warning clears. From A+F, replacing F with C (TRY 1,600) is rejected, and replacing F with G (TRY 1,400) is accepted.
+- From A+G at TRY 1,400, replace G with F: TRY 1,500, accepted (an increase is permitted within budget).
+
+For every accepted swap, verify recalculated grocery quantities and matching Weekly Plan/Grocery List totals, unchanged other meals and no pantry consumption. For every rejected swap, verify an understandable explanation and no changes to the plan, pantry or displayed totals. These are documented expected outcomes, not executed application tests.
+
 ## 5. Scope exclusions
 
 Tier 1 includes only FR-01–FR-08 and the responsive web experience required to deliver them. AI meal generation, real-time supermarket pricing, retailer integrations, payments, account registration/login and native mobile applications are excluded. Cloud hosting and deployment automation are optional future extensions, not acceptance requirements. Any other Tier 2/3 feature needs separate team agreement and instructor approval if it changes the promised scope.
@@ -146,6 +162,7 @@ Tier 1 includes only FR-01–FR-08 and the responsive web experience required to
 - [ ] Original proposal comparison completed.
 - [ ] Nouredeen approves scope and proposed rules.
 - [ ] Samaher approves scope and proposed rules.
+- [ ] Samaher confirms revised D05 (review feedback addressed in this draft).
 - [ ] Review feedback resolved and accepted document merged.
 
 This is a documentation deliverable only. No implementation or runtime tests are claimed. Keep issue #1 open until both developers accept the scope baseline. After approval, this file becomes the requirements input to SP-02 formal acceptance, SP-03 persistence and SP-06 ingredient/pricing decisions, and subsequent dependent tasks. Do not begin downstream implementation on the basis of unapproved rules.
