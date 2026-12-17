@@ -1,0 +1,289 @@
+[
+  {
+    "id": 1,
+    "name": "Rice",
+    "unit": "g",
+    "unit_price": "0.085000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 2,
+    "name": "Bulgur (coarse)",
+    "unit": "g",
+    "unit_price": "0.060000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 3,
+    "name": "Bulgur (fine)",
+    "unit": "g",
+    "unit_price": "0.065000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 4,
+    "name": "Red lentils (dry)",
+    "unit": "g",
+    "unit_price": "0.095000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 5,
+    "name": "Green lentils (dry)",
+    "unit": "g",
+    "unit_price": "0.110000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 6,
+    "name": "White beans (dry)",
+    "unit": "g",
+    "unit_price": "0.130000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 7,
+    "name": "Chickpeas (dry)",
+    "unit": "g",
+    "unit_price": "0.115000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 8,
+    "name": "Onion",
+    "unit": "g",
+    "unit_price": "0.025000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 9,
+    "name": "Garlic",
+    "unit": "g",
+    "unit_price": "0.180000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 10,
+    "name": "Tomato",
+    "unit": "g",
+    "unit_price": "0.045000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 11,
+    "name": "Green pepper",
+    "unit": "g",
+    "unit_price": "0.065000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 12,
+    "name": "Tomato paste",
+    "unit": "g",
+    "unit_price": "0.150000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 13,
+    "name": "Potato",
+    "unit": "g",
+    "unit_price": "0.030000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 14,
+    "name": "Carrot",
+    "unit": "g",
+    "unit_price": "0.035000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 15,
+    "name": "Eggplant",
+    "unit": "g",
+    "unit_price": "0.055000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 16,
+    "name": "Zucchini",
+    "unit": "g",
+    "unit_price": "0.050000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 17,
+    "name": "Green beans",
+    "unit": "g",
+    "unit_price": "0.085000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 18,
+    "name": "Spinach",
+    "unit": "g",
+    "unit_price": "0.070000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 19,
+    "name": "Olive oil",
+    "unit": "mL",
+    "unit_price": "0.350000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 20,
+    "name": "Sunflower oil",
+    "unit": "mL",
+    "unit_price": "0.090000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 21,
+    "name": "Salt",
+    "unit": "g",
+    "unit_price": "0.020000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 22,
+    "name": "Black pepper",
+    "unit": "g",
+    "unit_price": "1.100000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 23,
+    "name": "Paprika",
+    "unit": "g",
+    "unit_price": "0.650000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 24,
+    "name": "Cumin",
+    "unit": "g",
+    "unit_price": "0.800000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 25,
+    "name": "Dried mint",
+    "unit": "g",
+    "unit_price": "0.700000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 26,
+    "name": "Parsley",
+    "unit": "g",
+    "unit_price": "0.140000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 27,
+    "name": "Lemon juice",
+    "unit": "mL",
+    "unit_price": "0.130000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 28,
+    "name": "Tap water",
+    "unit": "mL",
+    "unit_price": "0.000000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 29,
+    "name": "Egg",
+    "unit": "count",
+    "unit_price": "7.500000",
+    "dietary_class": "vegetarian_only"
+  },
+  {
+    "id": 30,
+    "name": "Plain yogurt",
+    "unit": "g",
+    "unit_price": "0.075000",
+    "dietary_class": "vegetarian_only"
+  },
+  {
+    "id": 32,
+    "name": "Butter",
+    "unit": "g",
+    "unit_price": "0.420000",
+    "dietary_class": "vegetarian_only"
+  },
+  {
+    "id": 33,
+    "name": "White cheese (vegetarian rennet)",
+    "unit": "g",
+    "unit_price": "0.260000",
+    "dietary_class": "vegetarian_only"
+  },
+  {
+    "id": 34,
+    "name": "Wheat flour",
+    "unit": "g",
+    "unit_price": "0.035000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 35,
+    "name": "Yufka (flour, water, salt)",
+    "unit": "g",
+    "unit_price": "0.100000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 36,
+    "name": "Egg-free pasta",
+    "unit": "g",
+    "unit_price": "0.055000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 37,
+    "name": "Chicken breast (boneless)",
+    "unit": "g",
+    "unit_price": "0.230000",
+    "dietary_class": "non_vegetarian"
+  },
+  {
+    "id": 38,
+    "name": "Beef cubes",
+    "unit": "g",
+    "unit_price": "0.650000",
+    "dietary_class": "non_vegetarian"
+  },
+  {
+    "id": 39,
+    "name": "Ground beef",
+    "unit": "g",
+    "unit_price": "0.580000",
+    "dietary_class": "non_vegetarian"
+  },
+  {
+    "id": 40,
+    "name": "Anchovy (cleaned)",
+    "unit": "g",
+    "unit_price": "0.230000",
+    "dietary_class": "non_vegetarian"
+  },
+  {
+    "id": 41,
+    "name": "Breadcrumbs (plant ingredients)",
+    "unit": "g",
+    "unit_price": "0.075000",
+    "dietary_class": "plant"
+  },
+  {
+    "id": 42,
+    "name": "Spring onion",
+    "unit": "g",
+    "unit_price": "0.100000",
+    "dietary_class": "plant"
+  }
+]

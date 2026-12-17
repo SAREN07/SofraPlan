@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "title": "Mercimek Çorbası",
+    "servings": 4,
+    "instructions": "Rinse the lentils. Dice the onion, carrot and potato. Soften the onion in oil for 5 minutes, then add carrot, potato, lentils and water. Simmer 25–30 minutes until soft. Blend carefully, season with salt and cumin, and serve with lemon juice."
+  },
+  {
+    "id": 2,
+    "title": "Ezogelin Çorbası",
+    "servings": 4,
+    "instructions": "Rinse lentils, rice and bulgur. Chop onion and garlic; soften in oil, then stir in paste and paprika for 1 minute. Add grains and water; simmer 30–35 minutes until tender, stirring occasionally. Add salt and mint and serve hot."
+  },
+  {
+    "id": 3,
+    "title": "Etsiz Kuru Fasulye",
+    "servings": 4,
+    "instructions": "Soak beans overnight in 1000 mL of the water, drain and discard soaking water. Cover with 750 mL fresh measured water, boil vigorously 10 minutes, then simmer until tender, about 60–90 minutes; retain cooking liquid. Soften chopped onion in oil, add paste, diced tomato and paprika, then beans and cooking liquid plus remaining water. Simmer 20 minutes, season with salt."
+  },
+  {
+    "id": 4,
+    "title": "Nohut Yemeği",
+    "servings": 4,
+    "instructions": "Soak chickpeas overnight in 1000 mL water; drain. Simmer in 800 mL fresh measured water until tender, 60–90 minutes. Soften chopped onion in oil, stir in paste and diced tomato, then add chickpeas, cooking liquid and remaining water. Simmer 20 minutes and season with salt and cumin."
+  },
+  {
+    "id": 5,
+    "title": "Zeytinyağlı Taze Fasulye",
+    "servings": 4,
+    "instructions": "Trim beans and cut into pieces. Chop onion, garlic and tomatoes. Soften onion and garlic in oil, add tomatoes and beans, then water and salt. Cover and simmer 35–45 minutes until tender. Serve warm or cool."
+  },
+  {
+    "id": 6,
+    "title": "İmam Bayıldı",
+    "servings": 4,
+    "instructions": "Halve eggplants lengthwise, score flesh and brush with half the oil. Bake at 200°C for 25 minutes. Soften sliced onions and garlic in remaining oil, add chopped tomatoes and salt and cook 10 minutes. Fill eggplants with mixture, add water to baking dish, bake 25 minutes more and garnish with parsley."
+  },
+  {
+    "id": 7,
+    "title": "Mercimek Köftesi",
+    "servings": 4,
+    "instructions": "Rinse lentils and simmer in water until very soft, 20–25 minutes. Stir in fine bulgur, cover off heat for 20 minutes. Soften chopped onion in oil and cook paste for 2 minutes. Mix into lentils with salt, cumin, chopped spring onion, parsley and lemon juice. Cool enough to handle and shape into patties."
+  },
+  {
+    "id": 8,
+    "title": "Kısır",
+    "servings": 4,
+    "instructions": "Pour boiling measured water over fine bulgur, cover 15 minutes and fluff. Mix in paste, oil, lemon juice, salt and cumin. Finely chop spring onion, parsley, tomato and pepper and fold into cooled bulgur. Serve at room temperature."
+  },
+  {
+    "id": 9,
+    "title": "Zeytinyağlı Biber Dolması",
+    "servings": 4,
+    "instructions": "Remove pepper tops and seeds. Soften chopped onion in oil, stir in rinsed rice, paste, half the chopped tomatoes, salt, mint and parsley; add 150 mL water and cook 5 minutes. Fill peppers loosely, cap with remaining tomato pieces, stand upright in pot and add remaining water. Cover and simmer 35–45 minutes until rice is tender."
+  },
+  {
+    "id": 10,
+    "title": "Yeşil Mercimek Yemeği",
+    "servings": 4,
+    "instructions": "Rinse lentils. Soften diced onion and carrot in oil, stir in paste, then add lentils and water. Simmer 35–45 minutes until lentils are tender. Add salt and cumin, stir and serve."
+  },
+  {
+    "id": 11,
+    "title": "Sebzeli Bulgur Pilavı",
+    "servings": 4,
+    "instructions": "Chop vegetables. Soften onion, carrot and pepper in oil for 7 minutes. Add tomato and paste, cook 3 minutes, then stir in bulgur, water and salt. Cover and simmer 15–20 minutes until absorbed; rest covered 10 minutes and fluff."
+  },
+  {
+    "id": 12,
+    "title": "Patates Yemeği",
+    "servings": 4,
+    "instructions": "Peel and cube potatoes and carrots; chop onion and tomato. Soften onion in oil, add paste and paprika, then vegetables, water and salt. Cover and simmer 25–35 minutes until potatoes are tender."
+  },
+  {
+    "id": 13,
+    "title": "Menemen",
+    "servings": 2,
+    "instructions": "Chop peppers and tomatoes. Soften peppers in oil for 5 minutes, add tomatoes and cook until thickened, about 10 minutes. Beat eggs with salt and pepper, stir into vegetables and cook gently until set."
+  },
+  {
+    "id": 14,
+    "title": "Yayla Çorbası",
+    "servings": 4,
+    "instructions": "Rinse rice and simmer in water until tender, about 20 minutes. Whisk yogurt, egg and flour; slowly whisk in several ladles of hot rice liquid. Pour back while stirring and simmer gently 5–8 minutes without a hard boil. Season with salt; melt butter, stir in mint and pour over soup."
+  },
+  {
+    "id": 15,
+    "title": "Kabak Mücveri",
+    "servings": 4,
+    "instructions": "Grate zucchini and squeeze out excess moisture. Mix with eggs, flour, chopped parsley and spring onion, salt and pepper. Heat oil in a nonstick pan in batches; flatten spoonfuls and fry 3–4 minutes per side until golden and cooked through."
+  },
+  {
+    "id": 16,
+    "title": "Peynirli Börek",
+    "servings": 4,
+    "instructions": "Mix crumbled cheese and chopped parsley. Whisk yogurt, eggs and oil. Layer yufka in a baking dish, brushing each layer with yogurt mixture and spreading cheese filling between layers. Brush top with remaining mixture and bake at 190°C for 30–40 minutes until golden and set."
+  },
+  {
+    "id": 17,
+    "title": "Fırında Sebzeli Makarna",
+    "servings": 4,
+    "instructions": "Boil pasta in measured water with half the salt until just underdone, then drain. Soften chopped onion and zucchini in oil, add diced tomatoes, remaining salt and pepper; cook 10 minutes. Combine with pasta, top with crumbled cheese and bake at 190°C for 20 minutes."
+  },
+  {
+    "id": 18,
+    "title": "Ispanaklı Yumurta",
+    "servings": 2,
+    "instructions": "Wash and chop spinach, chop onion. Soften onion in oil, add spinach and cook until wilted and excess liquid evaporates. Season, make four wells and crack eggs into them. Cover and cook until whites and yolks are set."
+  },
+  {
+    "id": 19,
+    "title": "Çılbır",
+    "servings": 2,
+    "instructions": "Mix yogurt with crushed garlic and half the salt. Bring water and remaining salt to a gentle simmer; crack eggs individually into cups and slide into water. Poach until whites and yolks are set, then drain. Place on yogurt and drizzle with melted butter mixed with paprika."
+  },
+  {
+    "id": 20,
+    "title": "Nohutlu Pirinç Pilavı",
+    "servings": 4,
+    "instructions": "Soak chickpeas overnight in 500 mL water; drain. Simmer in 400 mL fresh water until tender, then drain. Rinse rice and stir in melted butter for 2 minutes. Add chickpeas, remaining 500 mL water and salt. Cover and simmer 15–20 minutes until absorbed; rest 10 minutes."
+  },
+  {
+    "id": 21,
+    "title": "Tavuk Sote",
+    "servings": 4,
+    "instructions": "Cube chicken and chop vegetables. Heat oil, sauté chicken in batches, then add onion, pepper and garlic. Stir in paste, tomatoes and seasonings; simmer 15–20 minutes until chicken reaches 74°C and sauce thickens."
+  },
+  {
+    "id": 22,
+    "title": "Et Sote",
+    "servings": 4,
+    "instructions": "Brown beef cubes in oil in batches. Add chopped onion and pepper, cook 5 minutes, then add tomatoes, water and seasonings. Cover and simmer 60–90 minutes until beef is tender; uncover to reduce sauce if needed."
+  },
+  {
+    "id": 23,
+    "title": "İzmir Köfte",
+    "servings": 4,
+    "instructions": "Mix mince, egg, breadcrumbs, grated onion, parsley, half the salt, cumin and pepper; shape into oblong patties. Slice potatoes and coat with oil. Arrange patties and potatoes in dish. Mix chopped tomatoes, paste, water and remaining salt and pour over. Bake at 200°C for 40–50 minutes until potatoes are tender and meat reaches 71°C."
+  },
+  {
+    "id": 24,
+    "title": "Karnıyarık",
+    "servings": 4,
+    "instructions": "Slit eggplants lengthwise, brush with half the oil and bake at 200°C for 25 minutes. Brown mince in remaining oil, add chopped onion, pepper and garlic, then tomato, paste and seasoning. Cook 10 minutes. Open eggplants, fill, add water to dish and bake 25 minutes until tender and meat reaches 71°C."
+  },
+  {
+    "id": 25,
+    "title": "Tavuklu Pilav",
+    "servings": 4,
+    "instructions": "Simmer chicken and chopped onion in water until chicken reaches 74°C, about 20 minutes. Remove and shred chicken; reserve broth. Rinse rice and sauté in butter 2 minutes. Add 550 mL reserved broth (reduce by boiling if needed before measuring), salt and pepper; simmer covered 15–20 minutes. Fold in chicken and rest 10 minutes."
+  },
+  {
+    "id": 26,
+    "title": "Kıymalı Biber Dolması",
+    "servings": 4,
+    "instructions": "Remove pepper tops and seeds. Mix mince, rinsed rice, chopped onion, half the tomato, paste, oil, salt, pepper and parsley. Fill peppers loosely and cap with remaining tomato pieces. Stand in pot, add water, cover and simmer 45–55 minutes until rice is tender and filling reaches 71°C."
+  },
+  {
+    "id": 27,
+    "title": "Fırında Tavuk ve Patates",
+    "servings": 4,
+    "instructions": "Cut chicken and vegetables into large pieces. Mix oil, paste, water and seasonings; toss with chicken and vegetables. Spread in baking dish and bake at 200°C for 35–45 minutes until potatoes are tender and chicken reaches 74°C."
+  },
+  {
+    "id": 28,
+    "title": "Kıymalı Ispanak",
+    "servings": 4,
+    "instructions": "Wash and chop spinach. Soften chopped onion in oil, brown mince, then stir in paste and rinsed rice. Add spinach, water and seasonings. Cover and simmer 20–25 minutes until rice is tender and meat reaches 71°C."
+  },
+  {
+    "id": 29,
+    "title": "Fırında Hamsi",
+    "servings": 4,
+    "instructions": "Pat cleaned anchovies dry. Thinly slice potatoes and onion, toss with half the oil and bake at 200°C for 20 minutes. Add sliced tomatoes and anchovies, drizzle remaining oil and lemon juice and season. Bake 15–20 minutes until fish reaches 63°C and potatoes are tender."
+  },
+  {
+    "id": 30,
+    "title": "Tas Kebabı",
+    "servings": 4,
+    "instructions": "Brown beef cubes in oil. Add chopped onion and paste, stir 2 minutes, add water and simmer covered 60–90 minutes until nearly tender. Add cubed potatoes and carrots, salt and pepper; simmer 25–30 minutes until vegetables and meat are tender."
+  }
+]
