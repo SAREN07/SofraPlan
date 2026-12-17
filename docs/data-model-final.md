@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed for technical review and team acceptance.
+Accepted for implementation under delegated team authority. Original course proposal alignment remains unverified.
 
 - Task: SP-07
 - Owner: Samaher
@@ -370,12 +370,32 @@ are included in this design deliverable.
 - [x] SP-06 quantity and pricing conventions supported.
 - [x] SP-03 persistence and reset decisions supported.
 - [x] Modified fields justified.
-- [ ] ERD reviewed.
-- [ ] Nouredeen completes technical review.
-- [ ] Team formally accepts SP-07.
+- [x] ERD reviewed.
+- [x] Nouredeen completes technical review.
+- [x] Team formally accepts SP-07 under delegated authority.
 - [ ] Original course proposal alignment verified.
 
-Numeric capacities, classification labels and concurrency
-mechanism are proposed SP-07 decisions requiring acceptance.
+Accepted numeric capacities, classification labels and concurrency
+mechanism form the SP-07 implementation baseline.
 
 No independent peer approval or executed tests are claimed.
+
+## Transaction implementation clarification
+
+Acquire the shared-workspace transaction-level advisory
+lock before reading authoritative state for mutation
+validation. Use READ COMMITTED for serialized mutations.
+All participating mutation paths must follow this protocol.
+
+## Formal acceptance record
+
+- Date: 2026-12-17
+- Decision: Accepted for project implementation.
+- Approved by: Nouredeen under delegated team authority.
+- Scope: SP-07 decisions M01-M12.
+- Course compatibility: Unverified.
+- Risk decision: Proceed with the documented relational design.
+- Related pull request: #16.
+
+This acceptance does not represent independent peer approval,
+instructor approval or executed database tests.
