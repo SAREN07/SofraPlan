@@ -1,17 +1,17 @@
 # SofraPlan — MVP requirements and acceptance criteria
 
-**Status:** Proposed — pending approval by both developers and comparison with the original course proposal.
+**Status:** Accepted for project implementation under delegated team authority — original course proposal alignment remains unverified.
 **Task:** SP-01 / GitHub issue #1
 **Owner:** Nouredeen | **Reviewer:** Samaher
 **Scope:** Tier 1 academic MVP
 
 ## 1. Basis and scope
 
-This revision preserves FR-01–FR-08 from the repository's proposal-derived requirements baseline. Supporting sources: README.md, docs/architecture.md, docs/data-model.md, docs/user-flow.md, and the Orchestrator SP-01 specification. The original submitted proposal PDF was not directly available for this revision; confirm alignment before acceptance. ADR 0001 remains Proposed; this document does not approve a technology stack.
+This revision preserves FR-01–FR-08 from the repository's proposal-derived requirements baseline. Supporting sources: README.md, docs/architecture.md, docs/data-model.md, docs/user-flow.md, and the Orchestrator SP-01 specification. The original submitted proposal PDF was not directly available for this revision; Alignment remains unverified; see the formal acceptance record. ADR 0001 remains Proposed; this document does not approve a technology stack.
 
 SofraPlan helps students and small households in Türkiye plan dinners using a curated recipe catalogue, estimated TRY ingredient prices and pantry stock. Prices are illustrative estimates, not live retailer quotes. The MVP is a responsive web application with no authentication.
 
-All acceptance criteria below describe intended behavior, not implemented or passed tests. Rules marked D01–D08 are proposed for joint approval; tests relying on them are conditional until accepted.
+All acceptance criteria below describe intended behavior, not implemented or passed tests. Rules D01–D08 are accepted under delegated team authority. Application tests remain unexecuted.
 
 ## 2. Functional requirements
 
@@ -21,7 +21,7 @@ As a user, I can reach all core functions on desktop and mobile web.
 
 - AC-01.1: From each main screen, navigation provides Home, Recipes, Plan, Pantry and Grocery List; each opens the intended destination without a broken link.
 - AC-01.2: The Plan destination enables access to Plan Builder and the generated Weekly Plan; recipe catalogue entries open recipe details.
-- AC-01.3: At representative desktop (1440 px) and mobile (390 px) viewport widths, navigation and primary controls remain usable without page-wide horizontal overflow (proposed test widths, D08).
+- AC-01.3: At representative desktop (1440 px) and mobile (390 px) viewport widths, navigation and primary controls remain usable without page-wide horizontal overflow (representative test widths, D08).
 - AC-01.4: Home permits starting the planning journey; missing-plan screens provide a route back to Plan Builder.
 
 ### FR-02 — Recipe catalogue
@@ -97,20 +97,20 @@ As a user, I receive understandable feedback when input or planning cannot succe
 - AC-08.4: Empty catalogue, no dietary matches, insufficient eligible recipes, insufficient budget, missing plan and failed data retrieval are handled without crashes or invented results. Only report an exact cause if established by the planner.
 - AC-08.5: Errors preserve existing valid data; failed operations do not produce a success state or corrupt a plan or pantry.
 
-## 3. Proposed decision register — joint approval required
+## 3. Accepted decision register
 
-| ID | Proposed rule | Review / downstream boundary |
+| ID | Accepted rule | Review / downstream boundary |
 | --- | --- | --- |
-| D01 | Budget > 0, up to two decimals, no arbitrary product maximum; household 1–10; dinners 1–7. Reject nonfinite input; technical numeric capacity to be specified in SP-07/SP-08. | Confirm limits and zero-budget exclusion with Samaher; full pantry can still produce zero estimated cost. |
-| D02 | No preference, Vegetarian (no meat/fish or animal-derived meat stock; eggs/dairy allowed), Vegan (no animal-derived ingredients including eggs, dairy, honey). Ingredient classifications determine eligibility; unknowns excluded for restrictive filters. | Confirm categories and classification; not allergy-safe or medical certification. |
-| D03 | Canonical units g, mL, and count; positive recipe quantities, nonnegative pantry quantities; fractional quantities allowed including count for recipe usage; no mass-to-volume conversions without agreed data. Price per canonical unit, proportional purchase estimates, no retail package rounding; decimal arithmetic and half-up rounding per purchase line to two TRY decimals. One stock record per ingredient. | Confirm user-visible behavior now; exact quantity precision, conversion and price storage in SP-06/SP-07. |
-| D04 | Budget applies to estimated pantry-adjusted grocery purchases; no repeated recipes; successful plan must fit budget. Pantry edits may put an existing plan over budget and must visibly flag it, not delete meals. | Confirm budget and repetition policy; algorithm/search limits and tie-breaking in SP-09. |
-| D05 | Eligible swap keeps other meals unchanged. For a current total at or below budget, require candidate total at or below budget. For a current total above budget, require a strictly lower candidate total, even if still above budget. Compare full totals using the same pantry and price snapshot; retain the over-budget warning until within budget. Reject ineligible swaps atomically. | Revised after Samaher's 14 December review; Nouredeen agrees with the revised rule, pending Samaher's confirmation and formal scope approval. |
-| D06 | Planning does not consume stock; failed operations preserve existing valid state; pantry changes update estimates without changing selected meals. | Confirm behavior; demo-user versus session persistence, refresh and reset in SP-03. |
-| D07 | Seven screens: Home, catalogue, recipe details, Plan Builder, Weekly Plan, Pantry, Grocery List; five main navigation destinations. | Confirm with Samaher; routes and transitions in SP-04/SP-05. |
-| D08 | Desktop 1440 px and mobile 390 px representative manual test viewports; responsive web remains in scope. | Confirm test widths; exact UI details in SP-05. |
+| D01 | Budget > 0, up to two decimals, no arbitrary product maximum; household 1–10; dinners 1–7. Reject nonfinite input; technical numeric capacity to be specified in SP-07/SP-08. | Limits and zero-budget exclusion accepted; full pantry can still produce zero estimated cost. |
+| D02 | No preference, Vegetarian (no meat/fish or animal-derived meat stock; eggs/dairy allowed), Vegan (no animal-derived ingredients including eggs, dairy, honey). Ingredient classifications determine eligibility; unknowns excluded for restrictive filters. | Categories and classification accepted; not allergy-safe or medical certification. |
+| D03 | Canonical units g, mL, and count; positive recipe quantities, nonnegative pantry quantities; fractional quantities allowed including count for recipe usage; no mass-to-volume conversions without agreed data. Price per canonical unit, proportional purchase estimates, no retail package rounding; decimal arithmetic and half-up rounding per purchase line to two TRY decimals. One stock record per ingredient. | User-visible behavior accepted; exact quantity precision, conversion and price storage in SP-06/SP-07. |
+| D04 | Budget applies to estimated pantry-adjusted grocery purchases; no repeated recipes; successful plan must fit budget. Pantry edits may put an existing plan over budget and must visibly flag it, not delete meals. | Budget and repetition policy accepted; algorithm/search limits and tie-breaking in SP-09. |
+| D05 | Eligible swap keeps other meals unchanged. For a current total at or below budget, require candidate total at or below budget. For a current total above budget, require a strictly lower candidate total, even if still above budget. Compare full totals using the same pantry and price snapshot; retain the over-budget warning until within budget. Reject ineligible swaps atomically. | Revised after Samaher's 14 December review; Revised rule accepted under delegated team authority. |
+| D06 | Planning does not consume stock; failed operations preserve existing valid state; pantry changes update estimates without changing selected meals. | Behavior accepted; demo-user versus session persistence, refresh and reset in SP-03. |
+| D07 | Seven screens: Home, catalogue, recipe details, Plan Builder, Weekly Plan, Pantry, Grocery List; five main navigation destinations. | Navigation scope accepted; routes and transitions in SP-04/SP-05. |
+| D08 | Desktop 1440 px and mobile 390 px representative manual test viewports; responsive web remains in scope. | Test widths accepted; exact UI details in SP-05. |
 
-No decision above is formally accepted by this revision. Do not treat the proposed values as frozen contracts until both developers approve.
+Decisions D01–D08 are accepted for project implementation under delegated team authority, subject to the recorded verification limitations.
 
 ## 4. Acceptance scenarios (documentation, not executed tests)
 
@@ -156,13 +156,25 @@ Tier 1 includes only FR-01–FR-08 and the responsive web experience required to
 
 ## 6. Acceptance and handoff
 
-- [x] FR-01–FR-08 have measurable acceptance criteria in this draft.
+- [x] FR-01–FR-08 have measurable acceptance criteria.
 - [x] Controlled feasible and infeasible budget scenarios are documented.
 - [x] Ambiguous rules are recorded in D01–D08 for review.
 - [ ] Original proposal comparison completed.
-- [ ] Nouredeen approves scope and proposed rules.
-- [ ] Samaher approves scope and proposed rules.
-- [ ] Samaher confirms revised D05 (review feedback addressed in this draft).
+- [x] Nouredeen approves scope and rules.
+- [x] Scope and rules accepted under delegated team authority.
+- [x] Revised D05 accepted under delegated team authority.
 - [ ] Review feedback resolved and accepted document merged.
 
-This is a documentation deliverable only. No implementation or runtime tests are claimed. Keep issue #1 open until both developers accept the scope baseline. After approval, this file becomes the requirements input to SP-02 formal acceptance, SP-03 persistence and SP-06 ingredient/pricing decisions, and subsequent dependent tasks. Do not begin downstream implementation on the basis of unapproved rules.
+This is a documentation deliverable only. No implementation or runtime tests are claimed. Keep issue #1 open until the accepted document is merged. This file becomes the requirements input to SP-02 formal acceptance, SP-03 persistence and SP-06 ingredient/pricing decisions, and subsequent dependent tasks. Do not begin downstream implementation on the basis of unapproved rules.
+
+## Formal acceptance record
+
+- **Date:** 2026-12-17
+- **Decision:** Accepted for project implementation.
+- **Approved by:** Nouredeen, acting under delegated team acceptance authority granted by Samaher.
+- **Technical review:** Completed.
+- **Scope:** FR-01–FR-08 and decisions D01–D08, including the revised D05 rule.
+- **Outstanding verification:** Alignment with the original course proposal has not been independently verified.
+- **Risk decision:** Proceed with the documented MVP requirements despite the outstanding verification.
+
+This acceptance represents delegated team approval, not a separate independent peer review.
