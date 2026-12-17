@@ -222,6 +222,32 @@ def install_error_handling(app: FastAPI) -> None:
 
         return await call_next(request)
 
+    @app.middleware("http")
+    async def pantry_cache_control(request: Request, call_next):
+        path = request.url.path
+        is_pantry = (
+            path == "/api/v1/pantry"
+            or path.startswith("/api/v1/pantry/")
+        )
+
+        try:
+            response = await call_next(request)
+        except Exception as exc:
+            if not is_pantry:
+                raise
+
+            logger.error(
+                "Unexpected pantry error: %s",
+                type(exc).__name__,
+            )
+            response = default_http_error(500)
+
+        if is_pantry:
+            response.headers["Cache-Control"] = "no-store"
+
+        return response
+
+
     @app.exception_handler(RequestValidationError)
     async def handle_validation_error(
         request: Request,
