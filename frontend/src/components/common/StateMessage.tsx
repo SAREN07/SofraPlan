@@ -48,10 +48,10 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="rounded-[var(--radius-panel)] border border-pomegranate/30 bg-pomegranate-soft p-6"
+      className="rounded-lg border border-danger/25 bg-danger-soft p-6"
     >
-      <h2 className="font-sans text-lg font-semibold text-pomegranate">{title}</h2>
-      <div className="mt-2 text-ink">{message}</div>
+      <h2 className="font-sans text-lg font-semibold text-danger">{title}</h2>
+      <div className="mt-2 text-text-main">{message}</div>
       {onRetry && (
         <Button variant="secondary" size="sm" className="mt-5" onClick={onRetry}>
           Try again

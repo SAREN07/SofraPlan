@@ -11,15 +11,16 @@ import { EmptyState, ErrorState, LoadingState } from '../../components/common/St
 import Tag from '../../components/common/Tag';
 
 const swatches = [
-  ['terracotta', 'bg-terracotta'],
-  ['terracotta-deep', 'bg-terracotta-deep'],
-  ['olive', 'bg-olive'],
-  ['olive-deep', 'bg-olive-deep'],
-  ['sand', 'bg-sand'],
-  ['cream', 'bg-cream'],
-  ['paper', 'bg-paper'],
-  ['ink', 'bg-ink'],
-  ['pomegranate', 'bg-pomegranate'],
+  ['primary #36523B', 'bg-primary'],
+  ['secondary #6B705D', 'bg-secondary'],
+  ['surface #FAF6ED', 'bg-surface'],
+  ['text-main #252C24', 'bg-text-main'],
+  ['accent #A64B32', 'bg-accent'],
+  ['card #FFFFFF', 'bg-card'],
+  ['primary-soft', 'bg-primary-soft'],
+  ['accent-soft', 'bg-accent-soft'],
+  ['surface-sunken', 'bg-surface-sunken'],
+  ['danger', 'bg-danger'],
 ] as const;
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -50,7 +51,7 @@ export default function StyleGuidePage() {
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {swatches.map(([name, bg]) => (
             <li key={name}>
-              <div className={`h-20 rounded-[var(--radius-control)] ring-1 ring-line ${bg}`} />
+              <div className={`h-20 rounded-lg ring-1 ring-border ${bg}`} />
               <p className="mt-2 text-sm font-medium">{name}</p>
             </li>
           ))}
@@ -112,8 +113,8 @@ export default function StyleGuidePage() {
       <Section title="Tags and prices">
         <div className="flex flex-wrap items-center gap-3">
           <Tag>Vegetarian</Tag>
-          <Tag tone="terracotta">Spicy</Tag>
-          <Tag tone="neutral">30 min</Tag>
+          <Tag tone="accent">Vegan</Tag>
+          <Tag tone="neutral">Serves 4</Tag>
         </div>
         <div className="mt-6 flex flex-wrap items-baseline gap-8">
           <Price amount="42.50" />

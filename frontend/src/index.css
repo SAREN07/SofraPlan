@@ -2,51 +2,50 @@
 
 /* ==========================================================================
    SofraPlan design tokens
-   Palette derived from the brand plate: terracotta, olive, warm beige, cream.
-   Preliminary direction, open to refinement once the team reviews it.
+   Based on the agreed UI/UX design brief (section 4). The six core values
+   are the brief's suggested starting tokens; supporting shades are derived
+   from them. Exact values remain open to refinement.
    ========================================================================== */
 @theme {
-  /* Brand palette */
-  --color-terracotta: #a64b32;
-  --color-terracotta-deep: #86391f; /* hover, small text on cream */
-  --color-terracotta-soft: #f4dccf;
+  /* Core tokens from the design brief */
+  --color-primary: #36523b; /* deep olive green */
+  --color-secondary: #6b705d; /* muted olive grey */
+  --color-surface: #faf6ed; /* warm cream page background */
+  --color-text-main: #252c24; /* dark charcoal green */
+  --color-accent: #a64b32; /* terracotta */
+  --color-card: #ffffff; /* card surface */
 
-  --color-olive: #76874d; /* decoration and large text only */
-  --color-olive-text: #55642f; /* olive for body-size text */
-  --color-olive-deep: #3d4a24;
-  --color-olive-soft: #e6e9d4;
-
-  --color-sand: #d9b77e;
-  --color-cream: #f2e2bf;
-  --color-paper: #fbf5e9;
-  --color-paper-raised: #fffbf3;
-
-  --color-ink: #2b2619;
-  --color-muted: #6b5d48;
-  --color-line: #e3d2ae; /* decorative dividers */
-  --color-line-strong: #9c8a68; /* form control borders (3:1 on paper) */
+  /* Supporting shades */
+  --color-primary-hover: #2a4130;
+  --color-primary-soft: #e4ebe2;
+  --color-accent-hover: #8a3c26;
+  --color-accent-soft: #f5e1d8;
+  --color-surface-sunken: #f1ebdd; /* tinted areas; use text-main on these */
+  --color-border: #e4dccb; /* subtle dividers and card borders */
+  --color-border-strong: #8c8f7c; /* form control borders (3:1 contrast) */
 
   /* Feedback */
-  --color-pomegranate: #9b2d30;
-  --color-pomegranate-soft: #f6dcd9;
-  --color-saffron-text: #8a5a12;
-  --color-saffron-soft: #f7e6c2;
+  --color-danger: #9b2d30;
+  --color-danger-soft: #f7e0dd;
 
-  /* Semantic aliases used across the app */
-  --color-primary: var(--color-olive-deep);
-  --color-accent: var(--color-terracotta);
-  --color-secondary: var(--color-muted);
-  --color-surface: var(--color-paper);
-  --color-text-main: var(--color-ink);
+  /* Brand illustration colours (plate motif, decorative only) */
+  --color-brand-sand: #d9b77e;
+  --color-brand-cream: #f2e2bf;
+  --color-brand-olive: #76874d;
 
-  /* Typography */
+  /* Typography: editorial serif for display, readable sans for function */
   --font-display: "Brygada 1918 Variable", Georgia, "Times New Roman", serif;
   --font-sans: "Commissioner Variable", system-ui, -apple-system, "Segoe UI",
     sans-serif;
 
-  /* Radii: rounder means more "plate-like" and more interactive */
-  --radius-panel: 1.25rem;
-  --radius-control: 0.75rem;
+  /* One consistent radius scale */
+  --radius-sm: 0.375rem; /* tags, small elements */
+  --radius-md: 0.625rem; /* buttons, inputs */
+  --radius-lg: 1rem; /* cards, panels, images */
+
+  /* Restrained shadows, tinted with the text colour */
+  --shadow-card: 0 1px 2px rgb(37 44 36 / 0.05), 0 6px 20px -12px rgb(37 44 36 / 0.18);
+  --shadow-raised: 0 2px 4px rgb(37 44 36 / 0.06), 0 14px 32px -16px rgb(37 44 36 / 0.28);
 }
 
 /* ==========================================================================
@@ -81,14 +80,14 @@
   }
 
   ::selection {
-    background: var(--color-terracotta-soft);
-    color: var(--color-ink);
+    background: var(--color-accent-soft);
+    color: var(--color-text-main);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-terracotta);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-sm);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -110,7 +109,7 @@
    Utilities still override these because the utilities layer comes later.
    ========================================================================== */
 @layer components {
-  /* Page container */
+  /* Page container for the functional workspace */
   .workspace {
     margin-inline: auto;
     width: 100%;
@@ -126,21 +125,22 @@
 
   @media (min-width: 48rem) {
     .workspace {
-      padding-block: 4.5rem 6rem;
+      padding-block: 4rem 5rem;
     }
   }
 
-  /* Small editorial lead-in: italic serif, sentence case */
+  /* Short editorial lead-in: italic serif in terracotta, sentence case */
   .eyebrow {
     display: inline-block;
     font-family: var(--font-display);
     font-style: italic;
     font-size: 1.125rem;
     line-height: 1.4;
-    color: var(--color-terracotta-deep);
+    color: var(--color-accent);
   }
 
-  /* Buttons (also usable on <a> / <Link>) */
+  /* Buttons (also usable on <a> / <Link>)
+     Hierarchy: .action (filled primary) > .action-secondary (outlined) > .action-quiet (text) */
   .action,
   .action-secondary,
   .action-quiet {
@@ -149,8 +149,8 @@
     justify-content: center;
     gap: 0.5rem;
     min-height: 2.75rem;
-    border-radius: 9999px;
-    padding: 0.7rem 1.5rem;
+    border-radius: var(--radius-md);
+    padding: 0.7rem 1.35rem;
     font-weight: 600;
     font-size: 1rem;
     line-height: 1.2;
@@ -159,47 +159,51 @@
     transition:
       background-color 150ms ease,
       border-color 150ms ease,
-      color 150ms ease;
+      color 150ms ease,
+      box-shadow 150ms ease;
   }
 
   .action {
-    border: 1px solid var(--color-terracotta);
-    background: var(--color-terracotta);
+    border: 1px solid var(--color-primary);
+    background: var(--color-primary);
     color: #fff;
+    box-shadow: 0 1px 2px rgb(37 44 36 / 0.12);
   }
 
   .action:hover {
-    border-color: var(--color-terracotta-deep);
-    background: var(--color-terracotta-deep);
+    border-color: var(--color-primary-hover);
+    background: var(--color-primary-hover);
   }
 
   .action-secondary {
-    border: 1px solid var(--color-olive-deep);
-    background: transparent;
-    color: var(--color-olive-deep);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-card);
+    color: var(--color-primary);
   }
 
   .action-secondary:hover {
-    background: var(--color-olive-soft);
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
   }
 
   .action-quiet {
     border: 1px solid transparent;
     background: transparent;
-    color: var(--color-terracotta-deep);
-    padding-inline: 0.75rem;
+    color: var(--color-accent);
+    padding-inline: 0.5rem;
     text-decoration: underline;
     text-underline-offset: 0.25em;
     text-decoration-thickness: 1px;
   }
 
   .action-quiet:hover {
-    background: var(--color-terracotta-soft);
+    color: var(--color-accent-hover);
+    text-decoration-thickness: 2px;
   }
 
   .action-sm {
     min-height: 2.25rem;
-    padding: 0.4rem 1rem;
+    padding: 0.4rem 0.9rem;
     font-size: 0.9375rem;
   }
 
@@ -213,13 +217,14 @@
     opacity: 0.5;
   }
 
-  /* Raised surface for grouped content */
+  /* White card for grouped content: subtle border, restrained shadow */
   .panel {
     display: block;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-panel);
-    background: var(--color-paper-raised);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-card);
     padding: 1.5rem;
+    box-shadow: var(--shadow-card);
   }
 
   @media (min-width: 48rem) {
@@ -228,10 +233,11 @@
     }
   }
 
-  /* Tinted variant for summaries, totals and notes */
+  /* Tinted area for notes and summaries without a card container */
   .panel-tinted {
     border-color: transparent;
-    background: var(--color-cream);
+    background: var(--color-surface-sunken);
+    box-shadow: none;
   }
 
   /* Form controls */
@@ -239,50 +245,50 @@
     display: block;
     font-weight: 600;
     font-size: 0.9375rem;
-    color: var(--color-ink);
+    color: var(--color-text-main);
   }
 
   .field-hint {
     font-size: 0.875rem;
-    color: var(--color-muted);
+    color: var(--color-secondary);
   }
 
   .field-error {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--color-pomegranate);
+    color: var(--color-danger);
   }
 
   .input {
     display: block;
     width: 100%;
     min-height: 2.75rem;
-    border: 1px solid var(--color-line-strong);
-    border-radius: var(--radius-control);
-    background: var(--color-paper-raised);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-card);
     padding: 0.6rem 0.9rem;
     font: inherit;
-    color: var(--color-ink);
+    color: var(--color-text-main);
     transition: border-color 150ms ease;
   }
 
   .input::placeholder {
-    color: var(--color-muted);
-    opacity: 0.8;
+    color: var(--color-secondary);
+    opacity: 0.85;
   }
 
   .input:hover {
-    border-color: var(--color-olive-deep);
+    border-color: var(--color-primary);
   }
 
   .input:focus-visible {
-    outline: 2px solid var(--color-terracotta);
+    outline: 2px solid var(--color-accent);
     outline-offset: 1px;
-    border-color: var(--color-terracotta);
+    border-color: var(--color-accent);
   }
 
   .input[aria-invalid="true"] {
-    border-color: var(--color-pomegranate);
+    border-color: var(--color-danger);
   }
 
   .input:disabled {
@@ -293,14 +299,14 @@
   select.input {
     appearance: none;
     padding-right: 2.5rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' viewBox='0 0 12 8'%3E%3Cpath stroke='%233d4a24' stroke-width='1.6' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' viewBox='0 0 12 8'%3E%3Cpath stroke='%2336523b' stroke-width='1.6' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 1rem center;
   }
 
-  /* Hairline divider in warm beige */
+  /* Hairline divider */
   .rule {
     border: 0;
-    border-top: 1px solid var(--color-line);
+    border-top: 1px solid var(--color-border);
   }
 }

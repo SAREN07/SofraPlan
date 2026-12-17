@@ -33,11 +33,11 @@ export default function BudgetMeter({
   const difference = remainingBudget.replace(/^-/, '');
 
   return (
-    <div className="panel panel-tinted">
+    <div className="panel">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <span className="font-medium text-secondary">{label}</span>
         <span className="tabular-nums text-secondary">
-          Budget <span className="font-semibold text-ink">{formatTRY(budget)}</span>
+          Budget <span className="font-semibold text-text-main">{formatTRY(budget)}</span>
         </span>
       </div>
 
@@ -52,16 +52,16 @@ export default function BudgetMeter({
         aria-valuemax={100}
         aria-valuenow={Math.round(fill)}
         aria-valuetext={`${formatTRY(estimatedTotal)} of ${formatTRY(budget)}`}
-        className="mt-5 h-3 overflow-hidden rounded-full bg-paper-raised ring-1 ring-sand ring-inset"
+        className="mt-5 h-3 overflow-hidden rounded-full bg-surface-sunken"
       >
         <div
-          className={`h-full rounded-full ${overBudget ? 'bg-pomegranate' : 'bg-olive'}`}
+          className={`h-full rounded-full ${overBudget ? 'bg-danger' : 'bg-primary'}`}
           style={{ width: `${fill}%` }}
         />
       </div>
 
       <p
-        className={`mt-3 text-sm font-semibold ${overBudget ? 'text-pomegranate' : 'text-olive-text'}`}
+        className={`mt-3 text-sm font-semibold ${overBudget ? 'text-danger' : 'text-primary'}`}
       >
         {overBudget
           ? `${formatTRY(difference)} over budget`

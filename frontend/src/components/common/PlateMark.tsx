@@ -20,7 +20,7 @@ export default function PlateMark({ className, variant = 'full' }: PlateMarkProp
         cx="24"
         cy="24"
         r="13"
-        fill={empty ? '#fbf5e9' : '#76874d'}
+        fill={empty ? '#faf6ed' : '#76874d'}
         stroke={empty ? '#d9b77e' : '#a64b32'}
         strokeWidth={empty ? 1.5 : 3}
       />

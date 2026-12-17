@@ -12,7 +12,7 @@ interface PriceProps {
 export function Price({ amount, emphasis = false, className }: PriceProps) {
   const style = emphasis
     ? 'font-display text-3xl font-medium text-primary'
-    : 'font-semibold text-ink';
+    : 'font-semibold text-text-main';
   return (
     <span className={[style, 'tabular-nums', className].filter(Boolean).join(' ')}>
       {formatTRY(amount)}
