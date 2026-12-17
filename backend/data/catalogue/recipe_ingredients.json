@@ -1,0 +1,1302 @@
+[
+  {
+    "recipe_id": 1,
+    "ingredient_id": 4,
+    "quantity": "240.000"
+  },
+  {
+    "recipe_id": 1,
+    "ingredient_id": 8,
+    "quantity": "120.000"
+  },
+  {
+    "recipe_id": 1,
+    "ingredient_id": 14,
+    "quantity": "100.000"
+  },
+  {
+    "recipe_id": 1,
+    "ingredient_id": 13,
+    "quantity": "120.000"
+  },
+  {
+    "recipe_id": 1,
+    "ingredient_id": 20,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 1,
+    "ingredient_id": 28,
+    "quantity": "1200.000"
+  },
+  {
+    "recipe_id": 1,
+    "ingredient_id": 21,
+    "quantity": "6.000"
+  },
+  {
+    "recipe_id": 1,
+    "ingredient_id": 24,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 1,
+    "ingredient_id": 27,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 2,
+    "ingredient_id": 4,
+    "quantity": "180.000"
+  },
+  {
+    "recipe_id": 2,
+    "ingredient_id": 1,
+    "quantity": "40.000"
+  },
+  {
+    "recipe_id": 2,
+    "ingredient_id": 2,
+    "quantity": "40.000"
+  },
+  {
+    "recipe_id": 2,
+    "ingredient_id": 8,
+    "quantity": "120.000"
+  },
+  {
+    "recipe_id": 2,
+    "ingredient_id": 9,
+    "quantity": "10.000"
+  },
+  {
+    "recipe_id": 2,
+    "ingredient_id": 12,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 2,
+    "ingredient_id": 19,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 2,
+    "ingredient_id": 28,
+    "quantity": "1300.000"
+  },
+  {
+    "recipe_id": 2,
+    "ingredient_id": 21,
+    "quantity": "6.000"
+  },
+  {
+    "recipe_id": 2,
+    "ingredient_id": 25,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 2,
+    "ingredient_id": 23,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 3,
+    "ingredient_id": 6,
+    "quantity": "320.000"
+  },
+  {
+    "recipe_id": 3,
+    "ingredient_id": 8,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 3,
+    "ingredient_id": 12,
+    "quantity": "40.000"
+  },
+  {
+    "recipe_id": 3,
+    "ingredient_id": 10,
+    "quantity": "200.000"
+  },
+  {
+    "recipe_id": 3,
+    "ingredient_id": 20,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 3,
+    "ingredient_id": 28,
+    "quantity": "2000.000"
+  },
+  {
+    "recipe_id": 3,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 3,
+    "ingredient_id": 23,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 4,
+    "ingredient_id": 7,
+    "quantity": "320.000"
+  },
+  {
+    "recipe_id": 4,
+    "ingredient_id": 8,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 4,
+    "ingredient_id": 12,
+    "quantity": "40.000"
+  },
+  {
+    "recipe_id": 4,
+    "ingredient_id": 10,
+    "quantity": "200.000"
+  },
+  {
+    "recipe_id": 4,
+    "ingredient_id": 19,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 4,
+    "ingredient_id": 28,
+    "quantity": "2000.000"
+  },
+  {
+    "recipe_id": 4,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 4,
+    "ingredient_id": 24,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 5,
+    "ingredient_id": 17,
+    "quantity": "700.000"
+  },
+  {
+    "recipe_id": 5,
+    "ingredient_id": 8,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 5,
+    "ingredient_id": 10,
+    "quantity": "300.000"
+  },
+  {
+    "recipe_id": 5,
+    "ingredient_id": 9,
+    "quantity": "10.000"
+  },
+  {
+    "recipe_id": 5,
+    "ingredient_id": 19,
+    "quantity": "45.000"
+  },
+  {
+    "recipe_id": 5,
+    "ingredient_id": 28,
+    "quantity": "200.000"
+  },
+  {
+    "recipe_id": 5,
+    "ingredient_id": 21,
+    "quantity": "6.000"
+  },
+  {
+    "recipe_id": 6,
+    "ingredient_id": 15,
+    "quantity": "800.000"
+  },
+  {
+    "recipe_id": 6,
+    "ingredient_id": 8,
+    "quantity": "300.000"
+  },
+  {
+    "recipe_id": 6,
+    "ingredient_id": 10,
+    "quantity": "350.000"
+  },
+  {
+    "recipe_id": 6,
+    "ingredient_id": 9,
+    "quantity": "20.000"
+  },
+  {
+    "recipe_id": 6,
+    "ingredient_id": 19,
+    "quantity": "60.000"
+  },
+  {
+    "recipe_id": 6,
+    "ingredient_id": 28,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 6,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 6,
+    "ingredient_id": 26,
+    "quantity": "20.000"
+  },
+  {
+    "recipe_id": 7,
+    "ingredient_id": 4,
+    "quantity": "200.000"
+  },
+  {
+    "recipe_id": 7,
+    "ingredient_id": 3,
+    "quantity": "180.000"
+  },
+  {
+    "recipe_id": 7,
+    "ingredient_id": 8,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 7,
+    "ingredient_id": 42,
+    "quantity": "80.000"
+  },
+  {
+    "recipe_id": 7,
+    "ingredient_id": 26,
+    "quantity": "40.000"
+  },
+  {
+    "recipe_id": 7,
+    "ingredient_id": 12,
+    "quantity": "40.000"
+  },
+  {
+    "recipe_id": 7,
+    "ingredient_id": 19,
+    "quantity": "40.000"
+  },
+  {
+    "recipe_id": 7,
+    "ingredient_id": 28,
+    "quantity": "650.000"
+  },
+  {
+    "recipe_id": 7,
+    "ingredient_id": 21,
+    "quantity": "6.000"
+  },
+  {
+    "recipe_id": 7,
+    "ingredient_id": 24,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 7,
+    "ingredient_id": 27,
+    "quantity": "35.000"
+  },
+  {
+    "recipe_id": 8,
+    "ingredient_id": 3,
+    "quantity": "280.000"
+  },
+  {
+    "recipe_id": 8,
+    "ingredient_id": 28,
+    "quantity": "350.000"
+  },
+  {
+    "recipe_id": 8,
+    "ingredient_id": 12,
+    "quantity": "40.000"
+  },
+  {
+    "recipe_id": 8,
+    "ingredient_id": 19,
+    "quantity": "45.000"
+  },
+  {
+    "recipe_id": 8,
+    "ingredient_id": 27,
+    "quantity": "60.000"
+  },
+  {
+    "recipe_id": 8,
+    "ingredient_id": 42,
+    "quantity": "80.000"
+  },
+  {
+    "recipe_id": 8,
+    "ingredient_id": 26,
+    "quantity": "50.000"
+  },
+  {
+    "recipe_id": 8,
+    "ingredient_id": 10,
+    "quantity": "200.000"
+  },
+  {
+    "recipe_id": 8,
+    "ingredient_id": 11,
+    "quantity": "100.000"
+  },
+  {
+    "recipe_id": 8,
+    "ingredient_id": 21,
+    "quantity": "6.000"
+  },
+  {
+    "recipe_id": 8,
+    "ingredient_id": 24,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 9,
+    "ingredient_id": 11,
+    "quantity": "800.000"
+  },
+  {
+    "recipe_id": 9,
+    "ingredient_id": 1,
+    "quantity": "240.000"
+  },
+  {
+    "recipe_id": 9,
+    "ingredient_id": 8,
+    "quantity": "160.000"
+  },
+  {
+    "recipe_id": 9,
+    "ingredient_id": 10,
+    "quantity": "250.000"
+  },
+  {
+    "recipe_id": 9,
+    "ingredient_id": 12,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 9,
+    "ingredient_id": 19,
+    "quantity": "45.000"
+  },
+  {
+    "recipe_id": 9,
+    "ingredient_id": 28,
+    "quantity": "550.000"
+  },
+  {
+    "recipe_id": 9,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 9,
+    "ingredient_id": 25,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 9,
+    "ingredient_id": 26,
+    "quantity": "20.000"
+  },
+  {
+    "recipe_id": 10,
+    "ingredient_id": 5,
+    "quantity": "320.000"
+  },
+  {
+    "recipe_id": 10,
+    "ingredient_id": 8,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 10,
+    "ingredient_id": 14,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 10,
+    "ingredient_id": 12,
+    "quantity": "35.000"
+  },
+  {
+    "recipe_id": 10,
+    "ingredient_id": 19,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 10,
+    "ingredient_id": 28,
+    "quantity": "1100.000"
+  },
+  {
+    "recipe_id": 10,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 10,
+    "ingredient_id": 24,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 11,
+    "ingredient_id": 2,
+    "quantity": "320.000"
+  },
+  {
+    "recipe_id": 11,
+    "ingredient_id": 8,
+    "quantity": "120.000"
+  },
+  {
+    "recipe_id": 11,
+    "ingredient_id": 11,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 11,
+    "ingredient_id": 10,
+    "quantity": "250.000"
+  },
+  {
+    "recipe_id": 11,
+    "ingredient_id": 14,
+    "quantity": "100.000"
+  },
+  {
+    "recipe_id": 11,
+    "ingredient_id": 12,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 11,
+    "ingredient_id": 19,
+    "quantity": "35.000"
+  },
+  {
+    "recipe_id": 11,
+    "ingredient_id": 28,
+    "quantity": "650.000"
+  },
+  {
+    "recipe_id": 11,
+    "ingredient_id": 21,
+    "quantity": "6.000"
+  },
+  {
+    "recipe_id": 12,
+    "ingredient_id": 13,
+    "quantity": "900.000"
+  },
+  {
+    "recipe_id": 12,
+    "ingredient_id": 8,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 12,
+    "ingredient_id": 14,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 12,
+    "ingredient_id": 12,
+    "quantity": "35.000"
+  },
+  {
+    "recipe_id": 12,
+    "ingredient_id": 10,
+    "quantity": "200.000"
+  },
+  {
+    "recipe_id": 12,
+    "ingredient_id": 20,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 12,
+    "ingredient_id": 28,
+    "quantity": "550.000"
+  },
+  {
+    "recipe_id": 12,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 12,
+    "ingredient_id": 23,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 13,
+    "ingredient_id": 29,
+    "quantity": "4.000"
+  },
+  {
+    "recipe_id": 13,
+    "ingredient_id": 10,
+    "quantity": "400.000"
+  },
+  {
+    "recipe_id": 13,
+    "ingredient_id": 11,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 13,
+    "ingredient_id": 19,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 13,
+    "ingredient_id": 21,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 13,
+    "ingredient_id": 22,
+    "quantity": "1.000"
+  },
+  {
+    "recipe_id": 14,
+    "ingredient_id": 1,
+    "quantity": "100.000"
+  },
+  {
+    "recipe_id": 14,
+    "ingredient_id": 30,
+    "quantity": "400.000"
+  },
+  {
+    "recipe_id": 14,
+    "ingredient_id": 29,
+    "quantity": "1.000"
+  },
+  {
+    "recipe_id": 14,
+    "ingredient_id": 34,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 14,
+    "ingredient_id": 28,
+    "quantity": "1100.000"
+  },
+  {
+    "recipe_id": 14,
+    "ingredient_id": 32,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 14,
+    "ingredient_id": 25,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 14,
+    "ingredient_id": 21,
+    "quantity": "6.000"
+  },
+  {
+    "recipe_id": 15,
+    "ingredient_id": 16,
+    "quantity": "700.000"
+  },
+  {
+    "recipe_id": 15,
+    "ingredient_id": 29,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 15,
+    "ingredient_id": 34,
+    "quantity": "120.000"
+  },
+  {
+    "recipe_id": 15,
+    "ingredient_id": 26,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 15,
+    "ingredient_id": 42,
+    "quantity": "60.000"
+  },
+  {
+    "recipe_id": 15,
+    "ingredient_id": 20,
+    "quantity": "45.000"
+  },
+  {
+    "recipe_id": 15,
+    "ingredient_id": 21,
+    "quantity": "5.000"
+  },
+  {
+    "recipe_id": 15,
+    "ingredient_id": 22,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 16,
+    "ingredient_id": 35,
+    "quantity": "400.000"
+  },
+  {
+    "recipe_id": 16,
+    "ingredient_id": 33,
+    "quantity": "250.000"
+  },
+  {
+    "recipe_id": 16,
+    "ingredient_id": 30,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 16,
+    "ingredient_id": 29,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 16,
+    "ingredient_id": 20,
+    "quantity": "35.000"
+  },
+  {
+    "recipe_id": 16,
+    "ingredient_id": 26,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 17,
+    "ingredient_id": 36,
+    "quantity": "320.000"
+  },
+  {
+    "recipe_id": 17,
+    "ingredient_id": 16,
+    "quantity": "250.000"
+  },
+  {
+    "recipe_id": 17,
+    "ingredient_id": 10,
+    "quantity": "300.000"
+  },
+  {
+    "recipe_id": 17,
+    "ingredient_id": 8,
+    "quantity": "120.000"
+  },
+  {
+    "recipe_id": 17,
+    "ingredient_id": 33,
+    "quantity": "180.000"
+  },
+  {
+    "recipe_id": 17,
+    "ingredient_id": 19,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 17,
+    "ingredient_id": 28,
+    "quantity": "2000.000"
+  },
+  {
+    "recipe_id": 17,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 17,
+    "ingredient_id": 22,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 18,
+    "ingredient_id": 18,
+    "quantity": "450.000"
+  },
+  {
+    "recipe_id": 18,
+    "ingredient_id": 8,
+    "quantity": "120.000"
+  },
+  {
+    "recipe_id": 18,
+    "ingredient_id": 29,
+    "quantity": "4.000"
+  },
+  {
+    "recipe_id": 18,
+    "ingredient_id": 19,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 18,
+    "ingredient_id": 21,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 18,
+    "ingredient_id": 22,
+    "quantity": "1.000"
+  },
+  {
+    "recipe_id": 19,
+    "ingredient_id": 29,
+    "quantity": "4.000"
+  },
+  {
+    "recipe_id": 19,
+    "ingredient_id": 30,
+    "quantity": "300.000"
+  },
+  {
+    "recipe_id": 19,
+    "ingredient_id": 9,
+    "quantity": "8.000"
+  },
+  {
+    "recipe_id": 19,
+    "ingredient_id": 32,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 19,
+    "ingredient_id": 23,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 19,
+    "ingredient_id": 21,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 19,
+    "ingredient_id": 28,
+    "quantity": "1000.000"
+  },
+  {
+    "recipe_id": 20,
+    "ingredient_id": 1,
+    "quantity": "320.000"
+  },
+  {
+    "recipe_id": 20,
+    "ingredient_id": 7,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 20,
+    "ingredient_id": 32,
+    "quantity": "35.000"
+  },
+  {
+    "recipe_id": 20,
+    "ingredient_id": 28,
+    "quantity": "1400.000"
+  },
+  {
+    "recipe_id": 20,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 21,
+    "ingredient_id": 37,
+    "quantity": "600.000"
+  },
+  {
+    "recipe_id": 21,
+    "ingredient_id": 8,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 21,
+    "ingredient_id": 11,
+    "quantity": "200.000"
+  },
+  {
+    "recipe_id": 21,
+    "ingredient_id": 10,
+    "quantity": "300.000"
+  },
+  {
+    "recipe_id": 21,
+    "ingredient_id": 9,
+    "quantity": "10.000"
+  },
+  {
+    "recipe_id": 21,
+    "ingredient_id": 20,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 21,
+    "ingredient_id": 12,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 21,
+    "ingredient_id": 21,
+    "quantity": "6.000"
+  },
+  {
+    "recipe_id": 21,
+    "ingredient_id": 22,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 21,
+    "ingredient_id": 23,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 22,
+    "ingredient_id": 38,
+    "quantity": "600.000"
+  },
+  {
+    "recipe_id": 22,
+    "ingredient_id": 8,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 22,
+    "ingredient_id": 11,
+    "quantity": "200.000"
+  },
+  {
+    "recipe_id": 22,
+    "ingredient_id": 10,
+    "quantity": "300.000"
+  },
+  {
+    "recipe_id": 22,
+    "ingredient_id": 20,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 22,
+    "ingredient_id": 28,
+    "quantity": "300.000"
+  },
+  {
+    "recipe_id": 22,
+    "ingredient_id": 21,
+    "quantity": "6.000"
+  },
+  {
+    "recipe_id": 22,
+    "ingredient_id": 22,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 23,
+    "ingredient_id": 39,
+    "quantity": "500.000"
+  },
+  {
+    "recipe_id": 23,
+    "ingredient_id": 29,
+    "quantity": "1.000"
+  },
+  {
+    "recipe_id": 23,
+    "ingredient_id": 41,
+    "quantity": "60.000"
+  },
+  {
+    "recipe_id": 23,
+    "ingredient_id": 8,
+    "quantity": "120.000"
+  },
+  {
+    "recipe_id": 23,
+    "ingredient_id": 26,
+    "quantity": "20.000"
+  },
+  {
+    "recipe_id": 23,
+    "ingredient_id": 13,
+    "quantity": "600.000"
+  },
+  {
+    "recipe_id": 23,
+    "ingredient_id": 10,
+    "quantity": "300.000"
+  },
+  {
+    "recipe_id": 23,
+    "ingredient_id": 12,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 23,
+    "ingredient_id": 20,
+    "quantity": "35.000"
+  },
+  {
+    "recipe_id": 23,
+    "ingredient_id": 28,
+    "quantity": "250.000"
+  },
+  {
+    "recipe_id": 23,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 23,
+    "ingredient_id": 24,
+    "quantity": "3.000"
+  },
+  {
+    "recipe_id": 23,
+    "ingredient_id": 22,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 24,
+    "ingredient_id": 15,
+    "quantity": "800.000"
+  },
+  {
+    "recipe_id": 24,
+    "ingredient_id": 39,
+    "quantity": "400.000"
+  },
+  {
+    "recipe_id": 24,
+    "ingredient_id": 8,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 24,
+    "ingredient_id": 10,
+    "quantity": "300.000"
+  },
+  {
+    "recipe_id": 24,
+    "ingredient_id": 11,
+    "quantity": "100.000"
+  },
+  {
+    "recipe_id": 24,
+    "ingredient_id": 9,
+    "quantity": "10.000"
+  },
+  {
+    "recipe_id": 24,
+    "ingredient_id": 12,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 24,
+    "ingredient_id": 20,
+    "quantity": "50.000"
+  },
+  {
+    "recipe_id": 24,
+    "ingredient_id": 28,
+    "quantity": "200.000"
+  },
+  {
+    "recipe_id": 24,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 24,
+    "ingredient_id": 22,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 25,
+    "ingredient_id": 37,
+    "quantity": "500.000"
+  },
+  {
+    "recipe_id": 25,
+    "ingredient_id": 1,
+    "quantity": "320.000"
+  },
+  {
+    "recipe_id": 25,
+    "ingredient_id": 32,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 25,
+    "ingredient_id": 8,
+    "quantity": "100.000"
+  },
+  {
+    "recipe_id": 25,
+    "ingredient_id": 28,
+    "quantity": "900.000"
+  },
+  {
+    "recipe_id": 25,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 25,
+    "ingredient_id": 22,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 26,
+    "ingredient_id": 11,
+    "quantity": "800.000"
+  },
+  {
+    "recipe_id": 26,
+    "ingredient_id": 39,
+    "quantity": "350.000"
+  },
+  {
+    "recipe_id": 26,
+    "ingredient_id": 1,
+    "quantity": "180.000"
+  },
+  {
+    "recipe_id": 26,
+    "ingredient_id": 8,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 26,
+    "ingredient_id": 10,
+    "quantity": "250.000"
+  },
+  {
+    "recipe_id": 26,
+    "ingredient_id": 12,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 26,
+    "ingredient_id": 19,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 26,
+    "ingredient_id": 28,
+    "quantity": "550.000"
+  },
+  {
+    "recipe_id": 26,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 26,
+    "ingredient_id": 22,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 26,
+    "ingredient_id": 26,
+    "quantity": "20.000"
+  },
+  {
+    "recipe_id": 27,
+    "ingredient_id": 37,
+    "quantity": "650.000"
+  },
+  {
+    "recipe_id": 27,
+    "ingredient_id": 13,
+    "quantity": "700.000"
+  },
+  {
+    "recipe_id": 27,
+    "ingredient_id": 8,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 27,
+    "ingredient_id": 11,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 27,
+    "ingredient_id": 20,
+    "quantity": "35.000"
+  },
+  {
+    "recipe_id": 27,
+    "ingredient_id": 12,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 27,
+    "ingredient_id": 28,
+    "quantity": "200.000"
+  },
+  {
+    "recipe_id": 27,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 27,
+    "ingredient_id": 23,
+    "quantity": "4.000"
+  },
+  {
+    "recipe_id": 27,
+    "ingredient_id": 22,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 28,
+    "ingredient_id": 18,
+    "quantity": "800.000"
+  },
+  {
+    "recipe_id": 28,
+    "ingredient_id": 39,
+    "quantity": "350.000"
+  },
+  {
+    "recipe_id": 28,
+    "ingredient_id": 8,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 28,
+    "ingredient_id": 1,
+    "quantity": "80.000"
+  },
+  {
+    "recipe_id": 28,
+    "ingredient_id": 12,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 28,
+    "ingredient_id": 20,
+    "quantity": "25.000"
+  },
+  {
+    "recipe_id": 28,
+    "ingredient_id": 28,
+    "quantity": "350.000"
+  },
+  {
+    "recipe_id": 28,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 28,
+    "ingredient_id": 22,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 29,
+    "ingredient_id": 40,
+    "quantity": "700.000"
+  },
+  {
+    "recipe_id": 29,
+    "ingredient_id": 8,
+    "quantity": "200.000"
+  },
+  {
+    "recipe_id": 29,
+    "ingredient_id": 13,
+    "quantity": "500.000"
+  },
+  {
+    "recipe_id": 29,
+    "ingredient_id": 10,
+    "quantity": "250.000"
+  },
+  {
+    "recipe_id": 29,
+    "ingredient_id": 19,
+    "quantity": "35.000"
+  },
+  {
+    "recipe_id": 29,
+    "ingredient_id": 27,
+    "quantity": "40.000"
+  },
+  {
+    "recipe_id": 29,
+    "ingredient_id": 21,
+    "quantity": "6.000"
+  },
+  {
+    "recipe_id": 29,
+    "ingredient_id": 22,
+    "quantity": "2.000"
+  },
+  {
+    "recipe_id": 30,
+    "ingredient_id": 38,
+    "quantity": "600.000"
+  },
+  {
+    "recipe_id": 30,
+    "ingredient_id": 13,
+    "quantity": "500.000"
+  },
+  {
+    "recipe_id": 30,
+    "ingredient_id": 14,
+    "quantity": "200.000"
+  },
+  {
+    "recipe_id": 30,
+    "ingredient_id": 8,
+    "quantity": "150.000"
+  },
+  {
+    "recipe_id": 30,
+    "ingredient_id": 12,
+    "quantity": "35.000"
+  },
+  {
+    "recipe_id": 30,
+    "ingredient_id": 20,
+    "quantity": "30.000"
+  },
+  {
+    "recipe_id": 30,
+    "ingredient_id": 28,
+    "quantity": "600.000"
+  },
+  {
+    "recipe_id": 30,
+    "ingredient_id": 21,
+    "quantity": "7.000"
+  },
+  {
+    "recipe_id": 30,
+    "ingredient_id": 22,
+    "quantity": "2.000"
+  }
+]
