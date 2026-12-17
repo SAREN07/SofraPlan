@@ -1,21 +1,306 @@
-
 @import "tailwindcss";
 
+/* ==========================================================================
+   SofraPlan design tokens
+   Palette derived from the brand plate: terracotta, olive, warm beige, cream.
+   Preliminary direction, open to refinement once the team reviews it.
+   ========================================================================== */
 @theme {
-  /* Temporary neutral palette */
-  --color-primary: #374151;
-  --color-secondary: #6b7280;
-  --color-surface: #ffffff;
-  --color-text-main: #111827;
-  --color-accent: #9ca3af;
+  /* Brand palette */
+  --color-terracotta: #a64b32;
+  --color-terracotta-deep: #86391f; /* hover, small text on cream */
+  --color-terracotta-soft: #f4dccf;
 
-  /* Temporary typography */
-  --font-sans: system-ui, sans-serif;
-  --font-display: system-ui, sans-serif;
+  --color-olive: #76874d; /* decoration and large text only */
+  --color-olive-text: #55642f; /* olive for body-size text */
+  --color-olive-deep: #3d4a24;
+  --color-olive-soft: #e6e9d4;
+
+  --color-sand: #d9b77e;
+  --color-cream: #f2e2bf;
+  --color-paper: #fbf5e9;
+  --color-paper-raised: #fffbf3;
+
+  --color-ink: #2b2619;
+  --color-muted: #6b5d48;
+  --color-line: #e3d2ae; /* decorative dividers */
+  --color-line-strong: #9c8a68; /* form control borders (3:1 on paper) */
+
+  /* Feedback */
+  --color-pomegranate: #9b2d30;
+  --color-pomegranate-soft: #f6dcd9;
+  --color-saffron-text: #8a5a12;
+  --color-saffron-soft: #f7e6c2;
+
+  /* Semantic aliases used across the app */
+  --color-primary: var(--color-olive-deep);
+  --color-accent: var(--color-terracotta);
+  --color-secondary: var(--color-muted);
+  --color-surface: var(--color-paper);
+  --color-text-main: var(--color-ink);
+
+  /* Typography */
+  --font-display: "Brygada 1918 Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Commissioner Variable", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+
+  /* Radii: rounder means more "plate-like" and more interactive */
+  --radius-panel: 1.25rem;
+  --radius-control: 0.75rem;
 }
 
+/* ==========================================================================
+   Base
+   ========================================================================== */
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply m-0 bg-surface font-sans text-text-main antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+    font-feature-settings: "kern", "liga";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-primary);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-terracotta-soft);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Component classes
+   Shared by the React components in src/components/common and by pages
+   that style router links directly (e.g. HomePage).
+   Utilities still override these because the utilities layer comes later.
+   ========================================================================== */
+@layer components {
+  /* Page container */
+  .workspace {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding: 3rem 1.25rem 4rem;
+  }
+
+  @media (min-width: 40rem) {
+    .workspace {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .workspace {
+      padding-block: 4.5rem 6rem;
+    }
+  }
+
+  /* Small editorial lead-in: italic serif, sentence case */
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.125rem;
+    line-height: 1.4;
+    color: var(--color-terracotta-deep);
+  }
+
+  /* Buttons (also usable on <a> / <Link>) */
+  .action,
+  .action-secondary,
+  .action-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    border-radius: 9999px;
+    padding: 0.7rem 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .action {
+    border: 1px solid var(--color-terracotta);
+    background: var(--color-terracotta);
+    color: #fff;
+  }
+
+  .action:hover {
+    border-color: var(--color-terracotta-deep);
+    background: var(--color-terracotta-deep);
+  }
+
+  .action-secondary {
+    border: 1px solid var(--color-olive-deep);
+    background: transparent;
+    color: var(--color-olive-deep);
+  }
+
+  .action-secondary:hover {
+    background: var(--color-olive-soft);
+  }
+
+  .action-quiet {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--color-terracotta-deep);
+    padding-inline: 0.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+  }
+
+  .action-quiet:hover {
+    background: var(--color-terracotta-soft);
+  }
+
+  .action-sm {
+    min-height: 2.25rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .action:disabled,
+  .action-secondary:disabled,
+  .action-quiet:disabled,
+  .action[aria-disabled="true"],
+  .action-secondary[aria-disabled="true"],
+  .action-quiet[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* Raised surface for grouped content */
+  .panel {
+    display: block;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-paper-raised);
+    padding: 1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .panel {
+      padding: 2rem;
+    }
+  }
+
+  /* Tinted variant for summaries, totals and notes */
+  .panel-tinted {
+    border-color: transparent;
+    background: var(--color-cream);
+  }
+
+  /* Form controls */
+  .field-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+  }
+
+  .field-hint {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  .field-error {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-pomegranate);
+  }
+
+  .input {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-paper-raised);
+    padding: 0.6rem 0.9rem;
+    font: inherit;
+    color: var(--color-ink);
+    transition: border-color 150ms ease;
+  }
+
+  .input::placeholder {
+    color: var(--color-muted);
+    opacity: 0.8;
+  }
+
+  .input:hover {
+    border-color: var(--color-olive-deep);
+  }
+
+  .input:focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 1px;
+    border-color: var(--color-terracotta);
+  }
+
+  .input[aria-invalid="true"] {
+    border-color: var(--color-pomegranate);
+  }
+
+  .input:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  select.input {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' viewBox='0 0 12 8'%3E%3Cpath stroke='%233d4a24' stroke-width='1.6' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+
+  /* Hairline divider in warm beige */
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--color-line);
   }
 }
