@@ -75,7 +75,7 @@ def generate_plan(recipes, budget, household_size, dinner_count,
 
     units = {i: p.unit for i, p in catalogue.items()}
     valid = []
-    seen, invalid = set(), set()
+    seen, invalid, duplicates = set(), set(), set()
     data_error = False
     for recipe in recipes:
         try:
@@ -86,8 +86,8 @@ def generate_plan(recipes, budget, household_size, dinner_count,
             data_error = True
             continue
         if ident in seen:
-            return PlanResult("CATALOGUE_DATA_ERROR", data_error=True,
-                              invalid_recipe_ids=(ident,))
+            duplicates.add(ident)
+            continue
         seen.add(ident)
         try:
             if not all(isinstance(s, str) and s.strip()
@@ -114,6 +114,9 @@ def generate_plan(recipes, budget, household_size, dinner_count,
             continue
         if all(dietary_classes[i] in DIETS[dietary_preference] for i in row_ids):
             valid.append(recipe)
+    if duplicates:
+        return PlanResult("CATALOGUE_DATA_ERROR", data_error=True,
+                          invalid_recipe_ids=tuple(sorted(duplicates)))
     valid.sort(key=lambda recipe: recipe.recipe_id)
     count = comb(len(valid), dinner_count)
     best = None
