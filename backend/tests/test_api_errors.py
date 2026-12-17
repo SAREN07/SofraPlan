@@ -360,8 +360,12 @@ def test_only_authorized_production_routes():
         "/health",
         "/api/v1/pantry",
         "/api/v1/pantry/{ingredient_id}",
+        "/api/v1/plan",
+        "/api/v1/plan/generate",
     }
 
+    assert set(paths["/api/v1/plan"]) == {"get"}
+    assert set(paths["/api/v1/plan/generate"]) == {"post"}
     assert set(paths["/health"]) == {"get"}
     assert set(paths["/api/v1/pantry"]) == {"get"}
     assert set(paths["/api/v1/pantry/{ingredient_id}"]) == {

@@ -1,11 +1,13 @@
 ﻿from fastapi import APIRouter
 
 from app.api.pantry import router as pantry_router
+from app.api.plan import router as plan_router
 
 
 router = APIRouter()
 
 router.include_router(pantry_router)
+router.include_router(plan_router)
 
 
 @router.get("/health", tags=["Health"])
