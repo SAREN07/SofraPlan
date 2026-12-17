@@ -8,7 +8,7 @@
 - Coverage: FR-03, FR-05 and FR-08
 - Dependencies: SP-01, SP-08, SP-11
 - Supporting convention: SP-06
-- Status: Implementation prepared; verification pending
+- Status: Verified; delegated technical review accepted
 
 ## Implementation
 
@@ -143,7 +143,7 @@ Baseline regression supplied by owner:
 - One existing Starlette deprecation warning
 - No broken dependencies
 
-SP-19 verification results: pending execution.
+SP-19 verification results: 233 targeted tests passed; 400 backend tests passed, 37 skipped, zero failures.
 
 Database tests require the existing dedicated test database and explicit
 opt-in. The default regression does not claim skipped tests passed.
@@ -152,11 +152,11 @@ opt-in. The default regression does not claim skipped tests passed.
 
 - [x] Required dependency artifacts inspected.
 - [x] Implementation prepared against accepted contract.
-- [ ] Targeted validation tests passed.
-- [ ] Complete default backend regression passed.
-- [ ] Dependency compatibility verified after implementation.
-- [ ] Changed files reviewed.
-- [ ] Delegated technical review completed.
+- [x] Targeted validation tests passed.
+- [x] Complete default backend regression passed.
+- [x] Dependency compatibility verified after implementation.
+- [x] Changed files reviewed.
+- [x] Delegated technical review completed.
 - [ ] Pull request merged and main verified.
 
 No independent human peer approval is claimed.
@@ -179,3 +179,37 @@ replacement_recipe_id using strict positive JSON integer IDs.
 Omission selects automatic replacement; explicit null is rejected.
 
 Meal eligibility and replacement execution remain outside SP-19.
+
+
+## Final verification record
+
+- Date: 2026-12-18
+- Python: 3.13.14
+- FastAPI: 0.168.2
+- Pydantic: 2.14.4
+- Schema tests: 173 passed.
+- HTTP contract tests: 60 passed.
+- Total SP-19 tests: 233 passed.
+- Default backend regression: 400 passed, 37 skipped.
+- Failures: zero.
+- Broken dependencies: zero.
+- Staged whitespace checks passed.
+- Pull request: #24.
+- Technical review: ChatGPT, under delegated review arrangements.
+- Decision: Accepted for merging.
+- Independent human peer approval: not claimed.
+
+## Remaining limitations
+
+- Existing Starlette dependency deprecation warning.
+- Database-dependent skipped tests remain unverified in this run.
+- Generated OpenAPI swap schema may expose nullable replacement ID
+  despite strict runtime rejection of explicit null.
+- JSON transport middleware parses nonempty JSON bodies before
+  FastAPI performs request parsing.
+- Database-backed resource validation belongs to downstream APIs.
+
+## Merge gate
+
+The actual merge status and main branch verification must be
+confirmed through GitHub and local Git output.
