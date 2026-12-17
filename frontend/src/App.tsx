@@ -1,4 +1,4 @@
-
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Layout from './components/layout/Layout';
@@ -10,6 +10,11 @@ import PlanBuilderPage from './pages/PlanBuilderPage';
 import PantryPage from './pages/PantryPage';
 import WeeklyMealPlanPage from './pages/WeeklyMealPlanPage';
 import GroceryListPage from './pages/GroceryListPage';
+
+// Development-only design system reference; excluded from production builds.
+const StyleGuidePage = import.meta.env.DEV
+  ? lazy(() => import('./pages/dev/StyleGuidePage'))
+  : null;
 
 export default function App() {
   return (
@@ -23,6 +28,16 @@ export default function App() {
           <Route path="/pantry" element={<PantryPage />} />
           <Route path="/meal-plan" element={<WeeklyMealPlanPage />} />
           <Route path="/grocery-list" element={<GroceryListPage />} />
+          {StyleGuidePage && (
+            <Route
+              path="/dev/style-guide"
+              element={
+                <Suspense fallback={null}>
+                  <StyleGuidePage />
+                </Suspense>
+              }
+            />
+          )}
         </Route>
       </Routes>
     </BrowserRouter>

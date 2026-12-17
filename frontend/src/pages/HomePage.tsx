@@ -1,8 +1,7 @@
+import { Link } from 'react-router-dom';
 export default function HomePage() {
-  return (
-    <section className="p-6">
-      <h1 className="text-2xl font-semibold">Home Page</h1>
-      <p>Coming soon.</p>
-    </section>
-  );
+ return <section className="workspace"><div className="grid items-center gap-10 md:grid-cols-2">
+ <div><p className="eyebrow">A little planning. A lot of flavour.</p><h1 className="mt-5 font-display text-6xl leading-[1.05] text-primary md:text-7xl">Full plates,<br/><span className="italic text-accent">fuller wallets.</span></h1><p className="mt-6 max-w-md text-lg leading-relaxed text-secondary">Bring Turkish-inspired dinners to your table, make the most of your pantry and plan around your grocery budget.</p><div className="mt-8 flex flex-wrap items-center gap-5"><Link className="action" to="/plan-builder">Plan your meals</Link><Link className="font-semibold text-primary underline" to="/recipes">Explore recipes</Link></div></div>
+ <div className="relative overflow-hidden rounded-[2rem] bg-primary p-10 text-white md:p-16"><div aria-hidden="true" className="mx-auto aspect-square max-w-64 rounded-full border-[16px] border-[#d9b77e] bg-[#f2e2bf] p-8"><div className="h-full rounded-full border-[10px] border-[#a64b32] bg-[#76874d] p-5"><div className="h-full rounded-full border-4 border-[#f2e2bf]"/></div></div><p className="mt-8 text-center font-display text-2xl italic">Sofran dolsun, cebin boşalmasın.</p></div></div>
+ <div className="mt-16 grid gap-4 md:grid-cols-3">{[['01','Find inspiration','/recipes','Explore the recipe collection.'],['02','Plan your week','/plan-builder','Set your household preferences.'],['03','Shop thoughtfully','/grocery-list','Keep your shopping list in one place.']].map(([n,title,to,description])=><Link key={n} to={to} className="panel transition hover:border-primary"><span className="eyebrow">{n}</span><h2 className="mt-3 text-2xl text-primary">{title}</h2><p className="mt-2 text-secondary">{description}</p></Link>)}</div></section>;
 }
