@@ -223,26 +223,28 @@ def install_error_handling(app: FastAPI) -> None:
         return await call_next(request)
 
     @app.middleware("http")
-    async def pantry_cache_control(request: Request, call_next):
+    async def workspace_cache_control(request: Request, call_next):
         path = request.url.path
-        is_pantry = (
+        is_workspace = (
             path == "/api/v1/pantry"
             or path.startswith("/api/v1/pantry/")
+            or path == "/api/v1/plan"
+            or path.startswith("/api/v1/plan/")
         )
 
         try:
             response = await call_next(request)
         except Exception as exc:
-            if not is_pantry:
+            if not is_workspace:
                 raise
 
             logger.error(
-                "Unexpected pantry error: %s",
+                "Unexpected workspace error: %s",
                 type(exc).__name__,
             )
             response = default_http_error(500)
 
-        if is_pantry:
+        if is_workspace:
             response.headers["Cache-Control"] = "no-store"
 
         return response
