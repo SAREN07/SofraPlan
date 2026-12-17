@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed — pending course verification and team approval.
+Accepted for project implementation under delegated team authority. Course compatibility remains unverified.
 
 ## Context
 
@@ -14,7 +14,7 @@ The technology stack should support maintainability, separation of concerns, tes
 
 ## Decision
 
-The following technology stack is proposed.
+The following technology stack is accepted for project implementation.
 
 ### Frontend
 
@@ -56,7 +56,7 @@ Git and GitHub will support version control, feature branches, issue tracking, p
 
 ## Architectural pattern
 
-A three-tier architecture with a modular monolithic backend is proposed.
+A three-tier architecture with a modular monolithic backend is accepted.
 
     React frontend
           |
@@ -110,7 +110,7 @@ Responsible for relational data storage, constraints, and transactional integrit
 | REST | GraphQL | Simpler communication contracts for the MVP |
 | Modular monolith | Microservices | Lower deployment and operational complexity |
 
-The selected approach introduces additional dependencies and learning requirements, particularly for database integration. These costs are considered acceptable for the academic and technical objectives, subject to team approval.
+The selected approach introduces additional dependencies and learning requirements, particularly for database integration. These costs are considered acceptable for the academic and technical objectives, under the recorded team acceptance decision.
 
 ## Consequences
 
@@ -149,7 +149,18 @@ These values describe the current developer environment rather than mandatory co
 
 ## Reviewers
 
-- Nouredeen — Backend and architecture: Pending approval.
-- Samaher — Frontend and UI/UX: Pending approval.
+- Nouredeen — Backend and architecture: Approved.
+- Samaher — Frontend and UI/UX: PR #8 approved; formal acceptance recorded by Nouredeen under delegated authority.
 
-The decision becomes Accepted only after both developers approve the stack and the relevant course constraints have been verified.
+The team accepts the technology stack for implementation despite outstanding course verification.
+## Formal acceptance record
+
+- Date: 2026-12-17
+- Decision: Accepted for project implementation.
+- Approved by: Nouredeen under delegated team authority.
+- Technical review: Completed.
+- Course compatibility: Unverified.
+- Risk decision: Proceed with the selected technology stack.
+- Related pull request: #8.
+
+This record does not claim instructor approval or independent course verification.
