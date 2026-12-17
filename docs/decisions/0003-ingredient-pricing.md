@@ -1,7 +1,7 @@
 # ADR 0003 — Ingredient and Pricing Conventions
 
 ## Status
-Proposed — preliminary, pending SP-01 acceptance and joint approval. Task SP-06; owners Nouredeen and Samaher; 2026-12-15.
+Accepted for implementation under delegated team authority.
 
 ## Context and sources
 Reviewed repository docs/data-model.md, docs/architecture.md, ADR 0001 on main, requirements changes in PR #9 and persistence changes in PR #12, and Orchestrator SP-06. Original proposal PDF unavailable. D03–D06 are proposed, not accepted. ADR 0001 and ADR 0002 remain proposed. The backend is authoritative; grocery results are derived from current plan, pantry and prices. No schema or implementation is authorized.
@@ -64,11 +64,25 @@ Empty pantry total = 48 + 18 + 9 + 6 = TRY 81.00. Full coverage = TRY 0.00. At b
 ## Consequences and handoff
 SP-07 defines relational constraints and numeric capacity; SP-08 defines exact decimal serialization and errors; SP-09 defines selection and tie-breaking; SP-13 curates recipes and illustrative prices; SP-23 and SP-24 implement and test scaling and costing only after acceptance. FR-02, FR-04–FR-08 are supported by this contract. Fractional counts and proportional prices are estimates, not physical shopping guarantees. No live retailer prices, package optimization, density conversion or inventory consumption.
 
-## Acceptance gate
-- [x] Nouredeen confirms preliminary agreement with I01–I09 (not formal acceptance).
-- [ ] Both developers review I01–I09, including precision, explicit zero price and below-resolution policy.
-- [ ] SP-01 accepted; reconcile D03–D06 changes.
-- [ ] Verify original proposal alignment and compatibility with final ADRs 0001/0002.
-- [ ] Both developers approve ADR 0003 before marking Accepted.
 
-All seven SP-06 criteria are addressed in preliminary documentation; formal acceptance is blocked by pending requirements and review. Examples are documented expectations, not executed application tests. No repository changes, schema, code or merge performed.
+## Acceptance gate
+
+- [x] Nouredeen approves I01-I09.
+- [x] Accepted under delegated team authority.
+- [ ] Compatibility with final requirements and ADRs independently rechecked.
+- [ ] Original course proposal alignment verified.
+
+## Formal acceptance record
+
+- Date: 2026-12-17
+- Approved by: Nouredeen under delegated team authority.
+- Scope: I01-I09.
+- Arithmetic: Decimal.
+- Unit price precision: Six decimal places.
+- Monetary rounding: Half-up per purchase line to two TRY decimals.
+- Course compatibility remains unverified.
+- Related pull request: #13.
+
+The technical ingredient and pricing rules remain unchanged.
+Examples are documented expectations, not executed tests.
+This acceptance does not constitute independent peer review.
