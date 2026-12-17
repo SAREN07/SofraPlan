@@ -1,0 +1,5 @@
+# SP-23 handoff
+
+Pure Python module `backend/app/ingredient_aggregation.py`. Call `aggregate_ingredients(recipes, household_size, canonical_units)` with RecipePortion objects containing IngredientQuantity rows and an authoritative ID-to-unit mapping. Map SP-12 ORM or SP-13 JSON rows into these objects; no database access is performed. Returns immutable IngredientDemand rows sorted by ID, with Decimal quantities at three places. SP-24 consumes these quantities directly. ValueError signals invalid input. Empty selection returns an empty tuple; missing-plan handling remains upstream. Duplicate ingredient rows within a recipe are rejected; repeated recipe portions are counted, while plan uniqueness is enforced upstream. Numeric inputs accept Decimal, integer or decimal string, not float. Precision is checked by exact representability after normalization.
+
+Verified against accepted ADR 0003 and final relational model: IP-01–05 (quantity portions), IP-08 (required quantities only), IP-14–15. 34 isolated pytest cases passed. Full repository suite and peer review pending. No pricing, pantry, API, seed or planner changes. Course proposal alignment remains unverified.
