@@ -1,6 +1,6 @@
 # SofraPlan — REST API contract (SP-08)
 
-Status: Preliminary; Nouredeen agrees A01–A09 (2026-12-17). Samaher review and formal acceptance pending. Documentation only.
+Status: Accepted for project implementation under Nouredeen's delegated team authority (2026-12-18). Independent frontend review and final SP-04/SP-05 compatibility remain unverified. Documentation only.
 
 ## 1. Sources and scope
 Reviewed all six documents in SofraPlan-SP08-inputs(1).zip and the previously retrieved main repository documents: requirements.md (D01–D08), ADRs 0001–0003 (P01–P04, I01–I09), data-model-final.md and user-flow.md. Formal acceptance records supersede historical proposed wording. The user flow is still a draft; final SP-04/SP-05 artifacts and original course proposal are missing from the archive. Course compatibility remains unverified. No runtime tests executed.
@@ -201,15 +201,15 @@ Also execute SP-01 AT-01–AT-06 and SP-06 IP-01–IP-18 during implementation/i
 ## 10. Decisions and acceptance
 | ID | Proposal | Status |
 |---|---|---|
-| A01 | /api/v1 and snake_case | Preliminary agreement — Nouredeen |
-| A02 | Strict decimal strings and fixed output precision | Preliminary agreement — Nouredeen |
-| A03 | PUT upsert, zero removes, idempotent DELETE | Preliminary agreement — Nouredeen |
-| A04 | 200 explicit null missing state | Preliminary agreement — Nouredeen |
-| A05 | Automatic or explicit swap with expected recipe guard | Preliminary agreement — Nouredeen |
-| A06 | Normalized errors and separate search outcomes | Preliminary agreement — Nouredeen |
-| A07 | Combined plan and grocery mutation response | Preliminary agreement — Nouredeen |
-| A08 | Complete unpaginated catalogue lists | Preliminary agreement — Nouredeen |
-| A09 | Accepted transaction protocol and client refresh | Preliminary agreement — Nouredeen |
+| A01 | /api/v1 and snake_case | Accepted under delegated team authority — Nouredeen |
+| A02 | Strict decimal strings and fixed output precision | Accepted under delegated team authority — Nouredeen |
+| A03 | PUT upsert, zero removes, idempotent DELETE | Accepted under delegated team authority — Nouredeen |
+| A04 | 200 explicit null missing state | Accepted under delegated team authority — Nouredeen |
+| A05 | Automatic or explicit swap with expected recipe guard | Accepted under delegated team authority — Nouredeen |
+| A06 | Normalized errors and separate search outcomes | Accepted under delegated team authority — Nouredeen |
+| A07 | Combined plan and grocery mutation response | Accepted under delegated team authority — Nouredeen |
+| A08 | Complete unpaginated catalogue lists | Accepted under delegated team authority — Nouredeen |
+| A09 | Accepted transaction protocol and client refresh | Accepted under delegated team authority — Nouredeen |
 
 - [x] Six archive inputs reviewed.
 - [x] Operations, schemas, statuses, numeric rules, examples and acceptance scenarios documented.
@@ -217,7 +217,17 @@ Also execute SP-01 AT-01–AT-06 and SP-06 IP-01–IP-18 during implementation/i
 - [ ] Samaher frontend review.
 - [ ] SP-04/SP-05 final artifacts and formal acceptance verified.
 - [ ] Original course proposal compatibility verified.
-- [ ] API formally accepted and merged.
+- [x] API formally accepted under delegated team authority; merge tracked in PR #17.
 
 ## 11. Handoff
-SP-09 planner rules; SP-16 recipe API; SP-17 frontend client; SP-19 validation; SP-20 builder; SP-21 pantry; SP-26 generation; SP-27 grocery; SP-28 swaps. No implementation authorized by this preliminary document.
+SP-09 planner rules; SP-16 recipe API; SP-17 frontend client; SP-19 validation; SP-20 builder; SP-21 pantry; SP-26 generation; SP-27 grocery; SP-28 swaps. Dependent implementation may proceed using this accepted contract, subject to the recorded verification limitations.
+
+
+## Formal acceptance record
+
+- Date: 2026-12-18.
+- Decision: Accept A01–A09 for project implementation under Nouredeen's explicit delegated authorization.
+- AI-assisted technical review: consistent with accepted SP-01, SP-03, SP-06 and SP-07 rules and the available draft user flow. No independent human frontend approval is claimed.
+- Outstanding: final SP-04/SP-05 artifacts, original course proposal alignment, and runtime API acceptance tests. Proceed at the owner's direction; reconcile any frontend incompatibility explicitly.
+- Acceptance scenarios remain documented expectations, not executed tests.
+- Related PR: #17.
