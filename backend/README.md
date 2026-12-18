@@ -93,3 +93,26 @@ input scale; future request validation and curation must reject excess precision
 before storage. Complete recipe eligibility and contiguous dinner positions are
 backend cross-row rules, not schema CHECK constraints. No recipe seed, REST
 business endpoints or planner are included in SP-12.
+
+## Catalogue seeding (SP-14)
+
+Configure the application database environment variables first.
+
+From the backend directory:
+
+```powershell
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m scripts.validate_catalogue
+.\.venv\Scripts\python.exe -m scripts.seed_catalogue --confirm
+```
+
+The seed script validates the complete dataset before insertion,
+uses generated database identities, preserves ingredient relationships,
+and commits the catalogue in one transaction.
+
+An existing nonempty catalogue is rejected without overwriting data.
+Pantry and active plan data are not modified.
+
+Expected curated dataset: 30 recipes, 41 ingredients and 260 links.
+
+Never use the application database for destructive integration tests.
