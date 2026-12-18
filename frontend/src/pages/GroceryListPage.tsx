@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, money } from '../services/api';
 import type { GroceryResult } from '../services/api';
@@ -102,6 +102,14 @@ export default function GroceryListPage() {
             <p className="eyebrow">Your estimated receipt</p>
             <h2 className="mt-4 text-4xl">{money(grocery.summary.estimated_total)}</h2>
             <p className="text-secondary">Total shopping cost</p>
+
+            <div className="mt-5 rounded-lg bg-primary-soft p-4">
+              <p className="font-semibold text-primary">Your pantry is helping.</p>
+              <p className="mt-1 text-sm text-secondary">
+                {grocery.items.filter(i => Number(i.covered_quantity) > 0).length}
+                {' of '}{grocery.items.length} ingredients covered fully or partially by your pantry.
+              </p>
+            </div>
             <dl className="my-6 divide-y divide-border">
               <div className="flex justify-between py-3">
                 <dt>Budget</dt><dd>{money(grocery.summary.budget)}</dd>
