@@ -362,6 +362,7 @@ def test_only_authorized_production_routes():
         "/api/v1/pantry/{ingredient_id}",
         "/api/v1/plan",
         "/api/v1/plan/generate",
+        "/api/v1/plan/meals/{day}/swap",
         "/api/v1/recipes",
         "/api/v1/recipes/{recipe_id}",
         "/api/v1/ingredients",
@@ -374,6 +375,7 @@ def test_only_authorized_production_routes():
     assert set(paths["/api/v1/grocery-list"]) == {"get"}
     assert set(paths["/api/v1/plan"]) == {"get"}
     assert set(paths["/api/v1/plan/generate"]) == {"post"}
+    assert set(paths["/api/v1/plan/meals/{day}/swap"]) == {"post"}
     assert set(paths["/health"]) == {"get"}
     assert set(paths["/api/v1/pantry"]) == {"get"}
     assert set(paths["/api/v1/pantry/{ingredient_id}"]) == {

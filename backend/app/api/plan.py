@@ -8,7 +8,8 @@ from app.db.transactions import lock_workspace
 from app.errors import APIError
 from app.meal_planner import generate_plan
 from app.plan_service import load_snapshot, read_active, replace_active, serialize_result
-from app.validation import PreferencesRequest
+from app.validation import PreferencesRequest, SwapRequest, MealDay
+from app.swap_service import swap_meal
 
 router = APIRouter(prefix='/api/v1/plan', tags=['Plan'])
 
@@ -44,6 +45,20 @@ def generate(payload: PreferencesRequest, db: Database):
                 raise RuntimeError('Unexpected planner outcome')
             response = serialize_result(snapshot, payload, result.recipe_ids, result.grocery)
             replace_active(db, payload, result.recipe_ids)
+        return response
+    except (OperationalError, TimeoutError) as exc:
+        raise database_unavailable() from exc
+
+
+@router.post('/meals/{day}/swap')
+def swap(day: MealDay, payload: SwapRequest, db: Database):
+    try:
+        with db.begin():
+            db.execute(text(
+                'SET TRANSACTION ISOLATION LEVEL READ COMMITTED'
+            ))
+            lock_workspace(db)
+            response = swap_meal(db, day, payload)
         return response
     except (OperationalError, TimeoutError) as exc:
         raise database_unavailable() from exc
