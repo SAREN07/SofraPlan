@@ -48,9 +48,7 @@ The server runs at http://localhost:8000.
 
 ## Current scope
 
-SP-11 establishes the backend foundation and health endpoint.
-SP-12 establishes PostgreSQL database integration. Business logic and application API endpoints
-are implemented in subsequent tasks.
+The completed MVP includes catalogue, pantry, plan generation, meal replacement and grocery APIs, with deterministic planning and PostgreSQL persistence. See the root README for complete startup instructions.
 
 ## PostgreSQL (SP-12)
 
@@ -81,18 +79,17 @@ running. If interrupted, inspect the test database before recreating it. Never
 point database tests at an application database. Ordinary smoke tests do not
 require database configuration. Clear the password environment variable when done.
 
-The ORM uses synchronous sessions. Future mutations must acquire
+The ORM uses synchronous sessions. Workspace mutations must acquire
 `lock_workspace(session)` before reading authoritative data in a READ COMMITTED
-transaction. Future calculated reads require a consistent snapshot (e.g.
+transaction. Calculated reads require a consistent snapshot (e.g.
 REPEATABLE READ). No startup schema creation or automatic reset is performed.
 For a deliberate developer reset only: `python -m scripts.reset_workspace --confirm`
 (using the backend virtual environment). This preserves catalogue data.
 
 NUMERIC types preserve exact stored precision but PostgreSQL can round excess
-input scale; future request validation and curation must reject excess precision
+input scale; request validation and curation must reject excess precision
 before storage. Complete recipe eligibility and contiguous dinner positions are
-backend cross-row rules, not schema CHECK constraints. No recipe seed, REST
-business endpoints or planner are included in SP-12.
+backend cross-row rules, not schema CHECK constraints. Recipe seeding, REST business endpoints and planning were implemented in subsequent tasks.
 
 ## Catalogue seeding (SP-14)
 
