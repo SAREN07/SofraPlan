@@ -1,5 +1,5 @@
 // Development-only reference for the design system. Not routed in production builds.
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import BudgetMeter from '../../components/common/BudgetMeter';
 import { Button, ButtonLink } from '../../components/common/Button';
@@ -23,7 +23,7 @@ const swatches = [
   ['danger', 'bg-danger'],
 ] as const;
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-16">
       <h2 className="text-3xl">{title}</h2>
@@ -36,7 +36,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function StyleGuidePage() {
   const [budget, setBudget] = useState('');
   const budgetError =
-    budget !== '' && Number(budget) <= 0 ? 'Enter a budget above ₺0.' : undefined;
+    budget !== '' && Number(budget) <= 0 ? 'Enter a budget above ₺0.' : '';
 
   return (
     <div className="workspace">
@@ -92,6 +92,7 @@ export default function StyleGuidePage() {
                 {...control}
                 className="input"
                 type="number"
+                step="0.01"
                 inputMode="decimal"
                 placeholder="1500"
                 value={budget}
