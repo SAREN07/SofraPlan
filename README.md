@@ -1,46 +1,105 @@
 # SofraPlan
 
-**Budget-Aware Meal Planning for Türkiye** — CMP309 Web Programming final project.
+**Budget-Aware Meal Planning for Türkiye — CMP309 Web Programming final project**
 
-SofraPlan is a planned responsive web application for students and small households in Türkiye. It will use a curated collection of Turkish recipes and illustrative prices in TRY to help users plan dinners within a grocery budget, account for pantry ingredients, and produce a consolidated shopping list.
+SofraPlan is a full-stack academic MVP for students and small households. It plans dinners against an illustrative TRY grocery budget, accounts for pantry stock and generates a consolidated shopping list.
 
-> **Status:** Phase 1 — requirements and design. No application code has been implemented.
->
-> **Inspiration:** TapCook (https://www.tapcookapp.com/). SofraPlan is an independent, Türkiye-focused student implementation; it does not reuse TapCook's code, branding, or UI assets.
+Team: Nouredeen and Samaher (full-stack developers). Inspiration: [TapCook](https://www.tapcookapp.com/); independent implementation without reuse of its code, branding or UI assets.
 
-## Team
+## Features
 
-- Noureldin — Full-stack developer
-- Samaher — Full-stack developer
+- Seven screens: Home, Recipe Catalogue, Recipe Details, Plan Builder, Weekly Plan, Pantry and Grocery List.
+- 30 curated recipes, 41 ingredients and 260 recipe-ingredient links.
+- Dietary filtering, household size, dinner count and budget preferences.
+- Deterministic planning, eligible meal replacement, pantry deduction and decimal grocery costing.
+- PostgreSQL persistence for one shared demo workspace.
+- Seven recipe photographs with fallback illustrations and [individual credits](frontend/public/recipes/CREDITS.md).
 
-Both developers rotate between frontend, backend, database, integration, and testing. Each issue has one primary assignee and one peer reviewer. Roles in issues are temporary, not fixed specializations.
+## Technology
 
-## Planned stack (subject to team validation)
+React, TypeScript, Tailwind CSS, Vite; Python 3.13, FastAPI, SQLAlchemy, Alembic, PostgreSQL 18; pytest and oxlint.
 
-- Frontend: React, JavaScript, CSS
-- Backend: Python / FastAPI
-- Database: PostgreSQL
-- Collaboration: GitHub Issues, branches, and pull requests
-- Testing: pytest and frontend checks
+## First-time setup (Windows PowerShell)
 
-## Scope
+Install Git, Python 3.13, Node.js (20.19+ in the 20.x line or 22.12+) and PostgreSQL 18. Clone the repository and open PowerShell in its root.
 
-The initial course proposal covers responsive navigation, at least 20 curated recipes, meal preferences and a TRY budget, deterministic meal planning, pantry quantities, aggregated grocery lists, meal swapping, and validation/error feedback. Prices are **illustrative estimates, not live store quotes**. Authentication, retailer integration, and AI recommendations are **not** part of the initial committed scope.
+```powershell
+git clone https://github.com/SAREN07/SofraPlan.git
+cd SofraPlan
+cd frontend
+npm ci
+cd ../backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+```
 
-## Workflow
+Using PostgreSQL administration tools, create a non-superuser login role named `sofraplan_app` with a private password, and databases `sofraplan` and `sofraplan_test` owned by that role. The project defaults to localhost port 5433; adjust the port if your installation differs.
 
-1. Create or assign a GitHub Issue with acceptance criteria.
-2. Make changes on a feature branch (not directly on `main`).
-3. Open a pull request linking the issue and describing tests.
-4. Request review from the other developer; address comments before merging.
-5. Update linked documentation when decisions change.
+From the backend directory:
 
-See [docs/README.md](docs/README.md), [docs/requirements.md](docs/requirements.md), and [CONTRIBUTING.md](CONTRIBUTING.md).
+```powershell
+$env:SOFRAPLAN_DB_HOST = 'localhost'
+$env:SOFRAPLAN_DB_PORT = '5433'
+$env:SOFRAPLAN_DB_USER = 'sofraplan_app'
+$env:SOFRAPLAN_DB = 'sofraplan'
+$env:SOFRAPLAN_TEST_DB = 'sofraplan_test'
+$secret = Read-Host 'PostgreSQL application password' -AsSecureString
+$env:SOFRAPLAN_DB_PASSWORD = [Net.NetworkCredential]::new('', $secret).Password
+Remove-Variable secret
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m scripts.validate_catalogue
+.\.venv\Scripts\python.exe -m scripts.seed_catalogue --confirm
+```
 
-## Current phase
+Seed only a new empty catalogue; existing catalogue data must not be overwritten. Never commit passwords. The example environment file is a reference, not automatically loaded.
 
-**Phase 1 — Requirements and initial system design.** Samaher is starting the UI prototype, while Noureldin is documenting requirements and initial architecture. Both review each other's work. No product features should be implemented before the team agrees on their behavior.
+## Start the application
 
-## Course note
+After first-time setup, from the repository root:
 
-The submitted proposal is the academic scope baseline. Any material change to promised functionality should be discussed with the instructor for approval.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-SofraPlan.ps1
+```
+
+The optional Windows launcher prompts for the database password, checks the catalogue API, starts both servers and opens the browser. Use `-DbPort 5432` if appropriate. The execution-policy override applies only to that PowerShell process. Keep its windows open. Press Enter in the launcher to stop the servers.
+
+Manual alternative: configure the backend environment as above, then run from backend:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal, from frontend, run `npm run dev`.
+
+- Application: http://localhost:5173/
+- API documentation: http://127.0.0.1:8000/docs
+
+VS Code is not required. Do not reseed or reset the database on routine startup.
+
+## Verification
+
+Recorded local results before submission preparation: 587 backend tests passed with no failures or skips; frontend lint and production build passed. These are historical developer results, not a new CI run.
+
+From backend, with the database environment configured and a dedicated empty test database:
+
+```powershell
+$env:SOFRAPLAN_RUN_DB_TESTS = '1'
+.\.venv\Scripts\python.exe -m pytest -v
+Remove-Item Env:SOFRAPLAN_RUN_DB_TESTS
+```
+
+Never run destructive database tests against the application database. From frontend run `npm run lint` and `npm run build`.
+
+## Documentation
+
+- [Requirements](docs/requirements.md)
+- [Architecture](docs/architecture.md)
+- [Final data model](docs/data-model-final.md) and [ERD](docs/erd.md)
+- [API contract](docs/api-contract.md)
+- [Planner specification](docs/planner-spec.md)
+- [Submission and verification checklist](docs/submission.md)
+- [Backend setup](backend/README.md) and [frontend setup](frontend/README.md)
+
+## Scope and limitations
+
+Prices are illustrative, not live retailer quotes. No authentication, AI recommendations, retailer integration or public hosting is included. The application is intended for a local academic demonstration. Independent team acceptance, final browser checks and original course proposal alignment must be confirmed by the team before submission.
