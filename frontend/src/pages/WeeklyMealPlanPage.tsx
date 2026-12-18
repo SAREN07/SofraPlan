@@ -1,5 +1,6 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import RecipeImage from '../components/common/RecipeImage';
 import { api, money } from '../services/api';
 import type { ActivePlan, PlanResult } from '../services/api';
 
@@ -74,10 +75,7 @@ export default function WeeklyMealPlanPage() {
           <div className="space-y-4">
             {plan.meals.map(meal => (
               <article key={meal.day} className="panel flex flex-wrap items-center gap-5">
-                <div aria-hidden="true"
-                  className="flex h-24 w-24 shrink-0 items-center justify-center rounded-lg bg-primary-soft">
-                  <div className="h-16 w-16 rounded-full border-8 border-brand-sand bg-brand-olive" />
-                </div>
+                <RecipeImage key={meal.title} title={meal.title} className="h-24 w-24 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <p className="eyebrow">Dinner {meal.day}</p>
                   <h2 className="mt-2 text-2xl">{meal.title}</h2>
@@ -100,10 +98,24 @@ export default function WeeklyMealPlanPage() {
             <h2 className="mt-3 text-4xl">{money(plan.summary.estimated_total)}</h2>
             <p className="text-secondary">Estimated shopping total</p>
 
-            <progress className="mt-6 h-3 w-full accent-primary"
+            <div className="mt-6 flex justify-between text-sm text-secondary">
+              <span>Budget used</span>
+              <span>{(Number(plan.summary.estimated_total) / Number(plan.summary.budget) * 100).toFixed(1)}%</span>
+            </div>
+            <div
+              role="meter"
               aria-label="Budget used"
-              max={Number(plan.summary.budget)}
-              value={Math.min(Number(plan.summary.estimated_total), Number(plan.summary.budget))} />
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.min(100, Number(plan.summary.estimated_total) / Number(plan.summary.budget) * 100)}
+              aria-valuetext={`${money(plan.summary.estimated_total)} of ${money(plan.summary.budget)}`}
+              className="mt-2 h-3 overflow-hidden rounded-full bg-surface-sunken"
+            >
+              <div
+                className={`h-full rounded-full transition-all duration-500 ${plan.summary.over_budget ? 'bg-danger' : 'bg-primary'}`}
+                style={{ width: `${Math.min(100, Number(plan.summary.estimated_total) / Number(plan.summary.budget) * 100)}%` }}
+              />
+            </div>
 
             <dl className="my-5 divide-y divide-border">
               <div className="flex justify-between py-3">
