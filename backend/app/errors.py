@@ -1,4 +1,4 @@
-﻿"""Contract-compliant error responses for SofraPlan application APIs."""
+"""Contract-compliant error responses for SofraPlan application APIs."""
 
 import json
 import logging
@@ -228,6 +228,7 @@ def install_error_handling(app: FastAPI) -> None:
         is_workspace = (
             path == "/api/v1/pantry"
             or path.startswith("/api/v1/pantry/")
+            or path == "/api/v1/grocery-list"
             or path == "/api/v1/plan"
             or path.startswith("/api/v1/plan/")
         )

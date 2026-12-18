@@ -1,3 +1,4 @@
+from app.api.grocery import router as grocery_router
 from app.api.catalogue import router as catalogue_router
 from fastapi import APIRouter
 
@@ -16,3 +17,5 @@ def health_check() -> dict[str, str]:
     return {"status": "ok"}
 
 router.include_router(catalogue_router)
+
+router.include_router(grocery_router)
