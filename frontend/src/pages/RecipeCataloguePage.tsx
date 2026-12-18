@@ -1,5 +1,6 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import RecipeImage from '../components/common/RecipeImage';
 import { api, money } from '../services/api';
 import type { RecipeSummary } from '../services/api';
 
@@ -60,9 +61,7 @@ export default function RecipeCataloguePage() {
             {filtered.map(r => (
               <Link key={r.id} to={`/recipes/${r.id}`}
                 className="panel transition hover:border-primary">
-                <div className="mb-5 flex aspect-video items-center justify-center rounded-lg bg-primary-soft">
-                  <div aria-hidden="true" className="h-24 w-24 rounded-full border-8 border-brand-sand bg-brand-olive" />
-                </div>
+                <RecipeImage key={r.title} title={r.title} className="mb-5 aspect-video" />
                 <p className="eyebrow">{r.servings} servings</p>
                 <h2 className="mt-2 text-2xl">{r.title}</h2>
                 <p className="mt-4 font-semibold">{money(r.estimated_cost)}</p>
@@ -74,6 +73,15 @@ export default function RecipeCataloguePage() {
       )}
       <p className="mt-8 text-sm text-secondary">
         Illustrative prices in TRY, before pantry deductions.
+        {' '}
+        <a
+          href={`${import.meta.env.BASE_URL}recipes/credits.html`}
+          className="underline text-primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Photograph credits
+        </a>
       </p>
     </section>
   );

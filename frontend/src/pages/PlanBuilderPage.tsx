@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, money } from '../services/api';
@@ -104,9 +104,18 @@ export default function PlanBuilderPage() {
 
           {error && <p className="rounded-md bg-danger-soft p-4 text-danger" role="alert">{error}</p>}
 
-          <button className="action w-full" disabled={busy} type="submit">
+          <button className="action w-full" disabled={busy} type="submit" aria-busy={busy}>
+            {busy && (
+              <span aria-hidden="true" className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+            )}
             {busy ? 'Planning your dinners...' : 'Generate my meal plan'}
           </button>
+          {busy && (
+            <p role="status" className="text-center text-sm text-secondary">
+              Finding meals that fit your preferences, pantry and budget.
+              Larger meal plans may take longer.
+            </p>
+          )}
         </form>
 
         <aside className="panel lg:sticky lg:top-24">

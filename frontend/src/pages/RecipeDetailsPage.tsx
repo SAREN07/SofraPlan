@@ -1,5 +1,6 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import RecipeImage from '../components/common/RecipeImage';
 import { api, money } from '../services/api';
 import type { RecipeDetail } from '../services/api';
 
@@ -41,11 +42,7 @@ export default function RecipeDetailsPage() {
       {recipe && (
         <>
           <div className="my-8 grid items-center gap-8 md:grid-cols-2">
-            <div className="flex aspect-video items-center justify-center rounded-lg bg-primary">
-              <div aria-hidden="true" className="flex h-48 w-48 items-center justify-center rounded-full border-[16px] border-brand-sand bg-brand-cream">
-                <div className="h-28 w-28 rounded-full border-8 border-accent bg-brand-olive" />
-              </div>
-            </div>
+            <RecipeImage key={recipe.title} title={recipe.title} className="aspect-video" />
 
             <div>
               <p className="eyebrow">From our kitchen to yours.</p>
