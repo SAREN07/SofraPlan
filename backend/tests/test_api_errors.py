@@ -1,4 +1,4 @@
-﻿import pytest
+import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from pydantic_core import PydanticCustomError
@@ -362,8 +362,14 @@ def test_only_authorized_production_routes():
         "/api/v1/pantry/{ingredient_id}",
         "/api/v1/plan",
         "/api/v1/plan/generate",
+        "/api/v1/recipes",
+        "/api/v1/recipes/{recipe_id}",
+        "/api/v1/ingredients",
     }
 
+    assert set(paths["/api/v1/recipes"]) == {"get"}
+    assert set(paths["/api/v1/recipes/{recipe_id}"]) == {"get"}
+    assert set(paths["/api/v1/ingredients"]) == {"get"}
     assert set(paths["/api/v1/plan"]) == {"get"}
     assert set(paths["/api/v1/plan/generate"]) == {"post"}
     assert set(paths["/health"]) == {"get"}
