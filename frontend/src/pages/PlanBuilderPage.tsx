@@ -1,8 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, money } from '../services/api';
-import type { Diet, Preferences, PlanResult } from '../services/api';
+import type {
+  ActivePlan,
+  Diet,
+  Preferences,
+  PlanResult,
+} from '../services/api';
 
 let draft: Preferences = {
   budget: '1500',
@@ -10,17 +15,43 @@ let draft: Preferences = {
   dinner_count: 5,
   dietary_preference: 'none',
 };
+let draftInitialized = false;
 
 export default function PlanBuilderPage() {
   const [preferences, setPreferences] = useState(draft);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  useEffect(() => {
+  if (draftInitialized) return;
+
+  const controller = new AbortController();
+
+  api<{ plan: ActivePlan | null }>('/plan', {
+    signal: controller.signal,
+  })
+    .then(data => {
+      if (controller.signal.aborted || draftInitialized) return;
+
+      if (data.plan) {
+        draft = { ...data.plan.preferences };
+        setPreferences(draft);
+      }
+
+      draftInitialized = true;
+    })
+    .catch(() => {
+      // Keep the existing draft if the API is unavailable.
+    });
+
+  return () => controller.abort();
+}, []);
 
   function update(values: Partial<Preferences>) {
-    draft = { ...preferences, ...values };
-    setPreferences(draft);
-  }
+  draftInitialized = true;
+  draft = { ...preferences, ...values };
+  setPreferences(draft);
+}
 
   const servings = preferences.household_size * preferences.dinner_count;
   const allowance = Number(preferences.budget) / servings;
@@ -37,11 +68,16 @@ export default function PlanBuilderPage() {
 
     setBusy(true);
     try {
-      await api<PlanResult>('/plan/generate', {
-        method: 'POST',
-        body: JSON.stringify(preferences),
-      });
-      navigate('/meal-plan');
+      const result = await api<PlanResult>('/plan/generate', {
+  method: 'POST',
+  body: JSON.stringify(preferences),
+});
+
+draft = { ...result.plan.preferences };
+draftInitialized = true;
+setPreferences(draft);
+
+navigate('/meal-plan');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Unable to generate plan.');
     } finally {
