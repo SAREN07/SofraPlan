@@ -19,6 +19,14 @@ export default function GroceryListPage() {
   }, []);
 
   const purchases = grocery?.items.filter(i => Number(i.purchase_quantity) > 0) ?? [];
+  const purchasedCount = purchases.filter(i => checked.includes(i.ingredient_id)).length;
+  const remainingCount = purchases.length - purchasedCount;
+  const progress = purchases.length === 0
+    ? 100
+    : (purchasedCount / purchases.length) * 100;
+  const pantryCoveredCount = grocery?.items.filter(
+    i => Number(i.covered_quantity) > 0
+  ).length ?? 0;
 
   return (
     <section className="workspace">
@@ -46,12 +54,33 @@ export default function GroceryListPage() {
 
       {grocery && (
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.7fr_1fr]">
-          <div className="panel">
+          <div className="panel order-2 lg:order-1">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-3xl">Ingredients</h2>
               <span className="text-sm text-secondary">
-                {checked.length} of {purchases.length} purchased
+                {purchasedCount} of {purchases.length} purchased
               </span>
+            </div>
+
+            <div className="mt-4">
+              <div
+                className="h-2 overflow-hidden rounded-full bg-primary-soft"
+                role="progressbar"
+                aria-label="Shopping progress"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(progress)}
+              >
+                <div
+                  className="h-full rounded-full bg-primary transition-all duration-300 motion-reduce:transition-none"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+              <p className="mt-2 text-sm text-secondary" aria-live="polite">
+                {remainingCount === 0
+                  ? 'Everything is covered or purchased.'
+                  : `${remainingCount} ${remainingCount === 1 ? 'item' : 'items'} left to buy`}
+              </p>
             </div>
 
             {purchases.length === 0 && (
@@ -98,16 +127,21 @@ export default function GroceryListPage() {
             </div>
           </div>
 
-          <aside className="panel lg:sticky lg:top-24">
+          <aside className="panel order-1 lg:order-2 lg:sticky lg:top-24">
             <p className="eyebrow">Your estimated receipt</p>
             <h2 className="mt-4 text-4xl">{money(grocery.summary.estimated_total)}</h2>
             <p className="text-secondary">Total shopping cost</p>
 
             <div className="mt-5 rounded-lg bg-primary-soft p-4">
-              <p className="font-semibold text-primary">Your pantry is helping.</p>
+              <p className="font-semibold text-primary">
+                {pantryCoveredCount > 0
+                  ? 'Your pantry is helping.'
+                  : 'Make the most of your pantry.'}
+              </p>
               <p className="mt-1 text-sm text-secondary">
-                {grocery.items.filter(i => Number(i.covered_quantity) > 0).length}
-                {' of '}{grocery.items.length} ingredients covered fully or partially by your pantry.
+                {pantryCoveredCount > 0
+                  ? `${pantryCoveredCount} of ${grocery.items.length} ingredients covered fully or partially by your pantry.`
+                  : 'No ingredients are currently covered. Add what you already have to reduce shopping costs.'}
               </p>
             </div>
             <dl className="my-6 divide-y divide-border">
