@@ -3,7 +3,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from decimal import Decimal
 from itertools import combinations, islice
-from math import comb
+from math import comb, lcm
+from fractions import Fraction
 import re
 
 from app.ingredient_aggregation import (
@@ -119,26 +120,90 @@ def generate_plan(recipes, budget, household_size, dinner_count,
                           invalid_recipe_ids=tuple(sorted(duplicates)))
     valid.sort(key=lambda recipe: recipe.recipe_id)
     count = comb(len(valid), dinner_count)
+    # Use a common denominator to preserve exact scaled quantities.
+    denominator = lcm(*(r.portion.servings for r in valid))
+    scaled = {}
+
+    for recipe in valid:
+        factor = denominator // recipe.portion.servings
+        scaled[recipe.recipe_id] = tuple(
+            (
+                row.ingredient_id,
+                int(normalize_quantity(
+                    row.quantity, row.unit, units[row.ingredient_id]
+                ) * 1000) * household_size * factor,
+            )
+            for row in recipe.portion.ingredients
+        )
+
+    # Quantities are thousandths of canonical units.
+    # Prices are millionths of TRY per canonical unit.
+    prices = {
+        i: int(Fraction(Decimal(p.unit_price)) * 1_000_000)
+        for i, p in catalogue.items()
+    }
+    stock = {
+        i: int(Fraction(Decimal(q)) * 1000)
+        for i, q in pantry.items()
+    }
+    budget_cents = int(Fraction(budget) * 100)
+
     best = None
     evaluated = 0
     for candidate in islice(combinations(valid, dinner_count), SEARCH_LIMIT):
         evaluated += 1
         ids = tuple(recipe.recipe_id for recipe in candidate)
-        try:
-            demand = aggregate_ingredients(
-                tuple(recipe.portion for recipe in candidate), household_size, units)
-            grocery = calculate_grocery_cost(demand, pantry, catalogue)
-        except ValueError:
+        totals = {}
+        for ident in ids:
+            for ingredient_id, quantity in scaled[ident]:
+                totals[ingredient_id] = (
+                    totals.get(ingredient_id, 0) + quantity
+                )
+
+        total_cents = 0
+        invalid_demand = False
+
+        for ingredient_id, numerator in totals.items():
+            # Half-up rounding after aggregation.
+            required = (
+                2 * numerator + denominator
+            ) // (2 * denominator)
+
+            if required == 0:
+                invalid_demand = True
+                break
+
+            purchase = max(
+                0, required - stock.get(ingredient_id, 0)
+            )
+
+            # Exact half-up rounding to cents per purchase line.
+            total_cents += (
+                purchase * prices[ingredient_id] + 5_000_000
+            ) // 10_000_000
+
+        if invalid_demand:
             data_error = True
             continue
-        if grocery.total <= budget:
-            key = (grocery.total, ids)
-            if best is None or key < best[0]:
-                best = (key, grocery)
+
+        if total_cents <= budget_cents:
+            key = (total_cents, ids)
+            if best is None or key < best:
+                best = key
     diagnostics = dict(evaluated=evaluated, exhaustive=evaluated == count,
                        data_error=data_error, invalid_recipe_ids=tuple(sorted(invalid)))
     if best is not None:
-        return PlanResult("SUCCESS", best[0][1], best[1], **diagnostics)
+        selected = {
+            recipe.recipe_id: recipe for recipe in valid
+        }
+        ids = best[1]
+        demand = aggregate_ingredients(
+            tuple(selected[i].portion for i in ids),
+            household_size,
+            units,
+        )
+        grocery = calculate_grocery_cost(demand, pantry, catalogue)
+        return PlanResult("SUCCESS", ids, grocery, **diagnostics)
     status = ("CATALOGUE_DATA_ERROR" if data_error else
               "NO_FEASIBLE_PLAN" if evaluated == count else "NO_PLAN_FOUND")
     return PlanResult(status, **diagnostics)
